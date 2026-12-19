@@ -2,9 +2,9 @@ name: paper-desk
 
 on:
   schedule:
-    # Every 5 minutes (GitHub's minimum), offset from :00 to dodge top-of-hour load. Times are UTC.
-    # Lower-risk alternative: "4-59/15 * * * *" (every 15 minutes).
-    - cron: "2-59/5 * * * *"
+    # Every 15 minutes, offset from :00 to dodge top-of-hour load. Times are UTC.
+    # (GitHub's minimum is 5 min; 15 min was chosen as the safer cadence: 96 runs/day.)
+    - cron: "4-59/15 * * * *"
   workflow_dispatch:
 
 permissions:
