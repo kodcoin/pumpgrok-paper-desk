@@ -1,0 +1,98 @@
+name: paper-desk
+
+on:
+  schedule:
+    # Every 5 minutes (GitHub's minimum), offset from :00 to dodge top-of-hour load. Times are UTC.
+    # Lower-risk alternative: "4-59/15 * * * *" (every 15 minutes).
+    - cron: "2-59/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # push the ledger to the `state` branch with the built-in GITHUB_TOKEN
+  actions: write    # re-enable this workflow once a day (60-day inactivity guard)
+
+concurrency:
+  group: paper-desk-ledger
+  cancel-in-progress: false   # never kill a run mid-write; the next one waits
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEDGER_DIR: var/paper_desk
+      STATE_BRANCH: state
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: Checkout code (main)
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Checkout ledger (state branch)
+        uses: actions/checkout@v6
+        with:
+          ref: state
+          path: _state
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Restore ledger from state branch
+        run: |
+          set -euo pipefail
+          if [ ! -f "_state/$LEDGER_DIR/paper_ledger.sqlite" ]; then
+            echo "::error::No paper_ledger.sqlite on the state branch. Stopping so the desk never starts a fresh (reset) ledger."
+            exit 1
+          fi
+          mkdir -p "$LEDGER_DIR"
+          cp -a "_state/$LEDGER_DIR/." "$LEDGER_DIR/"
+          echo "STATE_SHA=$(git -C _state rev-parse HEAD)" >> "$GITHUB_ENV"
+          python3 tools/ledger_maintain.py check --expect-min-scans 2
+
+      - name: Run paper desk cycle (live public data, paper fills only)
+        timeout-minutes: 10
+        run: python3 paper_desk.py run --capital 145 --position-size 20 --limit 20 --extra-low 6
+
+      - name: Move old scan logs to archive + daily backup
+        run: python3 tools/ledger_maintain.py prune --keep-scans 12 --keep-archive-days 7 --keep-backup-days 7
+
+      - name: Status summary
+        run: python3 tools/ledger_maintain.py summary >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Push ledger to state branch (single commit, force-with-lease)
+        run: |
+          set -euo pipefail
+          rm -rf "_state/${LEDGER_DIR:?}"
+          mkdir -p "_state/$LEDGER_DIR"
+          cp -a "$LEDGER_DIR/." "_state/$LEDGER_DIR/"
+          rm -rf "_state/${LEDGER_DIR:?}/runs"
+          cd _state
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan next
+          git add -A
+          git commit -q -m "ledger: run ${GITHUB_RUN_NUMBER} $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          for i in 1 2 3; do
+            if git push --force-with-lease="${STATE_BRANCH}:${STATE_SHA}" origin "HEAD:refs/heads/${STATE_BRANCH}"; then
+              echo "state branch updated"
+              exit 0
+            fi
+            echo "push failed (attempt $i); retrying"
+            sleep $((i * 10))
+          done
+          echo "::error::Could not push the ledger to the state branch"
+          exit 1
+
+      - name: Keep schedule alive (once a day, 00:xx UTC)
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(date -u +%H)" = "00" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            gh workflow enable paper-desk.yml --repo "$GITHUB_REPOSITORY"
+          fi
