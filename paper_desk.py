@@ -89,6 +89,12 @@ TRAILING_STOP_PCT = 15.0
 DEFAULT_MIN_SIGNAL_SCORE = 55.0
 DEFAULT_MAX_OPEN_POSITIONS = 3
 DAILY_LOSS_HALT_PCT = 5.0
+# Fallback price sources (DexScreener / GeckoTerminal) can quote absurd prices
+# from dust pools (e.g. an $8-liquidity pool quoting $0.25 for a dead token).
+# Only trust a fallback quote when the pool's liquidity clears the desk's own
+# entry gate (10x the default position size = $200); otherwise treat the
+# token as having no live price (MARK_BLIND) instead of marking/exiting on it.
+MIN_FALLBACK_PRICE_LIQUIDITY_USD = MIN_LIQUIDITY_MULTIPLE * DEFAULT_POSITION_SIZE_USD
 
 # ---------------------------------------------------------------------------
 # Public endpoints
@@ -1267,13 +1273,19 @@ def fetch_live_price(mint: str) -> dict[str, Any] | None:
             }
     except Exception:  # noqa: BLE001 - try next source
         pass
-    # 2) DexScreener token pairs (best liquidity pair)
+    # 2) DexScreener token pairs (best liquidity pair; dust pools rejected)
     try:
         pairs = http_json(DEX_TOKENS_URL.format(mints=urllib.parse.quote(mint)), timeout=15)
         pairs = [
             p
             for p in (pairs or [])
             if isinstance(p, dict) and (opt_float(p.get("priceUsd")) or 0) > 0
+        ]
+        pairs = [
+            p
+            for p in pairs
+            if (opt_float((p.get("liquidity") or {}).get("usd")) or 0.0)
+            >= MIN_FALLBACK_PRICE_LIQUIDITY_USD
         ]
         if pairs:
             pair = max(
@@ -1287,15 +1299,20 @@ def fetch_live_price(mint: str) -> dict[str, Any] | None:
             }
     except Exception:  # noqa: BLE001
         pass
-    # 3) GeckoTerminal token price
+    # 3) GeckoTerminal token price (dust pools rejected)
     try:
         data = http_json(GECKO_TOKEN_URL.format(mint=urllib.parse.quote(mint)), timeout=15)
         attrs = ((data or {}).get("data") or {}).get("attributes") or {}
         price = opt_float(attrs.get("price_usd"))
-        if price and price > 0:
+        gecko_liquidity = opt_float(attrs.get("total_reserve_in_usd"))
+        if (
+            price
+            and price > 0
+            and (gecko_liquidity or 0.0) >= MIN_FALLBACK_PRICE_LIQUIDITY_USD
+        ):
             return {
                 "price_usd": price,
-                "liquidity_usd": opt_float(attrs.get("total_reserve_in_usd")),
+                "liquidity_usd": gecko_liquidity,
                 "source": "geckoterminal",
             }
     except Exception:  # noqa: BLE001
