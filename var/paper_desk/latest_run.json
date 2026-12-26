@@ -1,0 +1,4652 @@
+{
+  "run_at_utc": "2026-12-26T22:58:53Z",
+  "run_at_kst": "2026-12-27 07:58:53 KST",
+  "mode": "PAPER (live Solana market data; simulated fills; no wallet/key/signing/real trades)",
+  "engine": "projects/PumpGrok/paper_desk.py (our runner) — NOT upstream pumpgrok paper buy",
+  "config": {
+    "capital_usd": 145.0,
+    "position_size_usd": 20.0,
+    "max_open_positions": 3,
+    "min_signal_score": 55.0,
+    "liquidity_min_multiple": 10.0,
+    "max_top10_pct": 22.0,
+    "stop_loss_pct": 15.0,
+    "take_profit_pct": 80.0,
+    "take_profit_sell_fraction": 0.5,
+    "trailing_stop_pct": 15.0,
+    "sources": [
+      "jupiter",
+      "geckoterminal",
+      "dexscreener"
+    ],
+    "scan_limit": 20,
+    "extra_low_liquidity_sample": 6
+  },
+  "discovery": {
+    "unique_candidates": 75,
+    "per_source_raw_counts": {
+      "jupiter": 30,
+      "geckoterminal": 40,
+      "dexscreener": 25
+    },
+    "source_errors": {},
+    "scanned": 26
+  },
+  "summary": {
+    "scanned": 26,
+    "vetoed": 16,
+    "passed_gates": 10,
+    "passed_signal": 10,
+    "entered": 0,
+    "passed_no_entry": 10,
+    "veto_by_gate": {
+      "WHALE_TOP10": 14,
+      "RUG_AUTHORITY": 1,
+      "RISK_LIQUIDITY": 1
+    },
+    "holder_sources": {
+      "solana_rpc_getTokenLargestAccounts+getMultipleAccounts": 5,
+      "rugcheck_topHolders_fallback": 19,
+      "not_checked": 2
+    },
+    "exits_this_cycle": 0
+  },
+  "daily_loss_halt": {
+    "date_utc": "2026-12-26",
+    "day_start_equity_usd": 142.9709,
+    "current_equity_usd": 142.9709,
+    "daily_loss_pct": 0.0,
+    "halt_pct": 5.0,
+    "halted": false
+  },
+  "account_before": {
+    "starting_capital_usd": 145.0,
+    "cash_usd": 85.0,
+    "open_positions_count": 3,
+    "open_cost_basis_usd": 60.0,
+    "open_market_value_usd": 57.9709,
+    "unrealized_pnl_usd": -2.0291,
+    "realized_pnl_usd": 0.0,
+    "equity_usd": 142.9709,
+    "total_pnl_usd": -2.0291,
+    "total_pnl_pct": -1.399
+  },
+  "account": {
+    "starting_capital_usd": 145.0,
+    "cash_usd": 85.0,
+    "open_positions_count": 3,
+    "open_cost_basis_usd": 60.0,
+    "open_market_value_usd": 57.9709,
+    "unrealized_pnl_usd": -2.0291,
+    "realized_pnl_usd": 0.0,
+    "equity_usd": 142.9709,
+    "total_pnl_usd": -2.0291,
+    "total_pnl_pct": -1.399
+  },
+  "scan_id": 33,
+  "positions_refreshed": [
+    {
+      "position_id": 1,
+      "mint": "CH1idGd8M8U2YwiZnzDk7tNCcZB1qJSHo6365MTcpump",
+      "symbol": "Tinybots",
+      "price_usd": 3.074276850657022e-06,
+      "price_source": "jupiter_price_v3",
+      "actions": []
+    },
+    {
+      "position_id": 2,
+      "mint": "2hoTdPqnzEgTLjUPLKiUotbuPoPffSPAU9dwQuAmpump",
+      "symbol": "STAR",
+      "price_usd": 1.6886874211305384e-06,
+      "price_source": "jupiter_price_v3",
+      "actions": []
+    },
+    {
+      "position_id": 3,
+      "mint": "GFwAC4FVVZA6X7YPqtSTdSD8LEuikeS6B1eEvXEwqa4B",
+      "symbol": "LOCKED",
+      "price_usd": null,
+      "note": "live price unavailable",
+      "actions": []
+    }
+  ],
+  "positions": [
+    {
+      "id": 1,
+      "mint": "CH1idGd8M8U2YwiZnzDk7tNCcZB1qJSHo6365MTcpump",
+      "symbol": "Tinybots",
+      "opened_ts_utc": "2026-12-19T21:20:25Z",
+      "closed_ts_utc": null,
+      "entry_price_usd": 3.418424130218747e-06,
+      "size_usd": 20.0,
+      "original_qty": 5850649.082189865,
+      "remaining_qty": 5850649.082189865,
+      "remaining_fraction": 1.0,
+      "peak_price_usd": 3.418424130218747e-06,
+      "took_profit": 0,
+      "stop_loss_price_usd": 2.905660510685935e-06,
+      "take_profit_price_usd": 6.153163434393745e-06,
+      "status": "OPEN",
+      "realized_pnl_usd": 0.0,
+      "last_price_usd": 3.074276850657022e-06,
+      "last_marked_ts_utc": "2026-12-26T22:58:53Z",
+      "last_price_source": "jupiter_price_v3",
+      "entry_scan_id": 1,
+      "notes": "paper entry: SNIPER fill after RISK/RUG/WHALE gates + SIGNAL threshold"
+    },
+    {
+      "id": 2,
+      "mint": "2hoTdPqnzEgTLjUPLKiUotbuPoPffSPAU9dwQuAmpump",
+      "symbol": "STAR",
+      "opened_ts_utc": "2026-12-19T21:20:25Z",
+      "closed_ts_utc": null,
+      "entry_price_usd": 1.7305152917722614e-06,
+      "size_usd": 20.0,
+      "original_qty": 11557251.239032699,
+      "remaining_qty": 11557251.239032699,
+      "remaining_fraction": 1.0,
+      "peak_price_usd": 1.7528769595245806e-06,
+      "took_profit": 0,
+      "stop_loss_price_usd": 1.4709379980064222e-06,
+      "take_profit_price_usd": 3.1149275251900706e-06,
+      "status": "OPEN",
+      "realized_pnl_usd": 0.0,
+      "last_price_usd": 1.6886874211305384e-06,
+      "last_marked_ts_utc": "2026-12-26T22:58:53Z",
+      "last_price_source": "jupiter_price_v3",
+      "entry_scan_id": 1,
+      "notes": "paper entry: SNIPER fill after RISK/RUG/WHALE gates + SIGNAL threshold"
+    },
+    {
+      "id": 3,
+      "mint": "GFwAC4FVVZA6X7YPqtSTdSD8LEuikeS6B1eEvXEwqa4B",
+      "symbol": "LOCKED",
+      "opened_ts_utc": "2026-12-19T21:20:25Z",
+      "closed_ts_utc": null,
+      "entry_price_usd": 1.0994191773629918e-05,
+      "size_usd": 20.0,
+      "original_qty": 1819142.3627856786,
+      "remaining_qty": 1819142.3627856786,
+      "remaining_fraction": 1.0,
+      "peak_price_usd": 1.1251337595480088e-05,
+      "took_profit": 0,
+      "stop_loss_price_usd": 9.345063007585431e-06,
+      "take_profit_price_usd": 1.9789545192533852e-05,
+      "status": "OPEN",
+      "realized_pnl_usd": 0.0,
+      "last_price_usd": 1.1251337595480088e-05,
+      "last_marked_ts_utc": "2026-12-19T21:22:01Z",
+      "last_price_source": "jupiter_price_v3",
+      "entry_scan_id": 1,
+      "notes": "paper entry: SNIPER fill after RISK/RUG/WHALE gates + SIGNAL threshold"
+    }
+  ],
+  "trades": [
+    {
+      "id": 1,
+      "ts_utc": "2026-12-19T21:20:25Z",
+      "position_id": 1,
+      "mint": "CH1idGd8M8U2YwiZnzDk7tNCcZB1qJSHo6365MTcpump",
+      "symbol": "Tinybots",
+      "side": "BUY",
+      "action": "entry",
+      "qty": 5850649.082189865,
+      "price_usd": 3.418424130218747e-06,
+      "usd_value": 20.0,
+      "realized_pnl_usd": 0.0,
+      "reason": "paper entry $20.00 at $3.41842413e-06",
+      "price_source": "jupiter_price_v3",
+      "cash_after_usd": 125.0
+    },
+    {
+      "id": 2,
+      "ts_utc": "2026-12-19T21:20:25Z",
+      "position_id": 2,
+      "mint": "2hoTdPqnzEgTLjUPLKiUotbuPoPffSPAU9dwQuAmpump",
+      "symbol": "STAR",
+      "side": "BUY",
+      "action": "entry",
+      "qty": 11557251.239032699,
+      "price_usd": 1.7305152917722614e-06,
+      "usd_value": 20.0,
+      "realized_pnl_usd": 0.0,
+      "reason": "paper entry $20.00 at $1.730515292e-06",
+      "price_source": "jupiter_price_v3",
+      "cash_after_usd": 105.0
+    },
+    {
+      "id": 3,
+      "ts_utc": "2026-12-19T21:20:25Z",
+      "position_id": 3,
+      "mint": "GFwAC4FVVZA6X7YPqtSTdSD8LEuikeS6B1eEvXEwqa4B",
+      "symbol": "LOCKED",
+      "side": "BUY",
+      "action": "entry",
+      "qty": 1819142.3627856786,
+      "price_usd": 1.0994191773629918e-05,
+      "usd_value": 20.0,
+      "realized_pnl_usd": 0.0,
+      "reason": "paper entry $20.00 at $1.099419177e-05",
+      "price_source": "jupiter_price_v3",
+      "cash_after_usd": 85.0
+    }
+  ],
+  "scanned": [
+    {
+      "mint": "77jmiNVuizhaZeCeUpgqBicmg1U7sWxg5jDpUDqipump",
+      "symbol": "1SOL",
+      "name": "just buy 1SOL worth of this coin",
+      "sources": [
+        "dexscreener"
+      ],
+      "created_at": "2026-12-26T22:29:38Z",
+      "pool_addresses": [
+        "7HYeEa8BZoKKjSrUXFVMRcLTStfoVPEJHZBByqAJu1tg"
+      ],
+      "price_usd": 0.001054,
+      "liquidity_usd": 67842.3,
+      "liquidity_by_source": {
+        "dexscreener": 67842.3
+      },
+      "liquidity_multiple_x_buy_size": 3392.115,
+      "buy_size_usd": 20.0,
+      "volume_m5": 12043.66,
+      "volume_h1": 608878.88,
+      "volume_h24": 608878.88,
+      "buys_m5": 712,
+      "sells_m5": 593,
+      "price_change_m5": 3.82,
+      "price_change_h1": 1443.0,
+      "price_change_h24": 1443.0,
+      "authorities_ok": true,
+      "authorities_endpoint": "api.mainnet-beta.solana.com",
+      "mint_authority": null,
+      "freeze_authority": null,
+      "token_program": "spl-token-2022",
+      "token2022_risks": [],
+      "supply_ui": 995657905.0018,
+      "supply_source": "api.mainnet-beta.solana.com",
+      "holders_checked": true,
+      "top10_pct_ex_lp": 29.035,
+      "top10_pct_raw": 29.4871,
+      "holder_source": "solana_rpc_getTokenLargestAccounts+getMultipleAccounts",
+      "holder_notes": "ex-LP excludes pool/bonding-curve/protocol program accounts; raw includes them",
+      "holders_sample": [
+        {
+          "address": "FF9gQt1T2K4n6HtoWPApLWUn8JY9MBY24w2yy1fGJj3y",
+          "owner": "7HYeEa8BZoKKjSrUXFVMRcLTStfoVPEJHZBByqAJu1tg",
+          "uiAmount": 32488433.831261,
+          "pct_of_supply": 3.263,
+          "excluded": true,
+          "exclusion_reason": "pool_or_known_account"
+        },
+        {
+          "address": "J4zSkWT3oC6GmtuPMP7YL4FNh31s3KqXmTDiYEAMsGD1",
+          "owner": "XGVewV3ghuHqTBUHNiFRwMd3TKmjt1XuK3ZmmgzvwE3",
+          "uiAmount": 29264784.268121,
+          "pct_of_supply": 2.9392,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "BgqTxHGZd11mmULNknBt7dvHQQzZMYe5fT9HyRMGYriJ",
+          "owner": "A9bdSvhwAXg3dJGHXGvCuu6aEiVz1MYxZvmZ4euRgaYw",
+          "uiAmount": 29247231.870617,
+          "pct_of_supply": 2.9375,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "D8LYnok5AQPVSdqu9gzGLwiUqcFcMbC9MVbTCYLSAUAG",
+          "owner": "9RDxgzKss3avT6M8roNXQyHhn6Kcni8SZmceTzng3b8S",
+          "uiAmount": 29165531.939495,
+          "pct_of_supply": 2.9293,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "H1X1fnqCHkAJR7x1poHXkAsXTpTd2znPHSj6FSScsWEZ",
+          "owner": "RhXL38UcXV7QvB5j4riZCFDUzrMt9rC66AStVxZ7gbD",
+          "uiAmount": 29137854.875761,
+          "pct_of_supply": 2.9265,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "9iEnwcgYQcFj4k2gBHCBApohktNFB4vujWyfb2mXfPqf",
+          "owner": "DXtCXi95s1qpb2AR8P7zEWyoF91CuAEqDoifWo8yK4Cc",
+          "uiAmount": 29093856.498315,
+          "pct_of_supply": 2.9221,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "E7R48WGnfg4LLn11HwT3PixBREntTKyqGyqHV2nxCLR4",
+          "owner": "6AqMW8NfM3rbDdAtmMCjLrhd6pfByaxiToQjRS7cpbDD",
+          "uiAmount": 29073511.293321,
+          "pct_of_supply": 2.92,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "J9uApFbuWSV5dTzo9GYhgS4RCom6Z56NaC5t7d1vFvCZ",
+          "owner": "6n2ufEwRaJZ8vAyu38dJ2T1HBTfQ9JoWuTni8bu5hCDf",
+          "uiAmount": 29008151.273729,
+          "pct_of_supply": 2.9135,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "9EnAzHZXnKfs9uku46byYbPZfStMGV8qkQM1RLADw34n",
+          "owner": "8mqtbjbRGpouzwhyDQDptzVxdMFgRXVTusbWj6oVWKqW",
+          "uiAmount": 28826899.852655,
+          "pct_of_supply": 2.8953,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "CMa7mtC8BGyD8nvqWcZu38UjMEBcUFrB6GmojccX7duT",
+          "owner": "FXPsBnQEBQTsf6yKwe6tvRycDRAsuJMxfF3dUompg38w",
+          "uiAmount": 28284468.982885,
+          "pct_of_supply": 2.8408,
+          "excluded": false,
+          "exclusion_reason": null
+        }
+      ],
+      "signal_score": 49.92,
+      "signal_breakdown": {
+        "volume_surge_pts": 2.77,
+        "buy_sell_pressure_pts": 18.42,
+        "price_momentum_pts": 28.73,
+        "volume_detail": {
+          "volume_m5": 12043.66,
+          "volume_h1": 608878.88,
+          "surge_ratio_5m_runrate_vs_1h": 0.237
+        },
+        "buy_sell_detail": {
+          "basis": "m5",
+          "buys": 712,
+          "sells": 593,
+          "buy_ratio": 0.546
+        },
+        "momentum_detail": {
+          "m5_pct": 3.82,
+          "h1_pct": 1443.0,
+          "h24_pct": 1443.0,
+          "m5_pts": 8.73,
+          "h1_pts": 12.0,
+          "h24_pts": 8.0
+        }
+      },
+      "checks": [
+        {
+          "gate": "RISK_LIQUIDITY",
+          "passed": true,
+          "reason": "RISK: liquidity $67,842.30 = 3392.12x buy size $20.00 (>= 10x)",
+          "numbers": {
+            "liquidity_usd": 67842.3,
+            "buy_size_usd": 20.0,
+            "threshold_usd": 200.0,
+            "liquidity_multiple": 3392.12
+          }
+        },
+        {
+          "gate": "RUG_AUTHORITY",
+          "passed": true,
+          "reason": "RUG: mint_authority=null, freeze_authority=null, no dangerous Token-2022 extensions",
+          "numbers": {
+            "mint_authority": null,
+            "freeze_authority": null,
+            "token2022_risks": []
+          }
+        },
+        {
+          "gate": "WHALE_TOP10",
+          "passed": false,
+          "reason": "WHALE: top-10 holders ex-LP 29.04% > 22% (raw incl. LP/pool 29.49%) [source: solana_rpc_getTokenLargestAccounts+getMultipleAccounts]",
+          "numbers": {
+            "top10_pct_ex_lp": 29.04,
+            "top10_pct_raw": 29.49,
+            "holder_source": "solana_rpc_getTokenLargestAccounts+getMultipleAccounts",
+            "max_top10_pct": 22.0
+          }
+        }
+      ],
+      "gates_passed": false,
+      "verdict": "VETOED",
+      "verdict_reasons": [
+        "WHALE: top-10 holders ex-LP 29.04% > 22% (raw incl. LP/pool 29.49%) [source: solana_rpc_getTokenLargestAccounts+getMultipleAccounts]"
+      ],
+      "veto_reasons": [
+        "WHALE: top-10 holders ex-LP 29.04% > 22% (raw incl. LP/pool 29.49%) [source: solana_rpc_getTokenLargestAccounts+getMultipleAccounts]"
+      ],
+      "entry": null
+    },
+    {
+      "mint": "G8as6Ygh1mi3NLPBJ1ioUd3WYqvwSSYrfeDjThHipump",
+      "symbol": "$1T",
+      "name": "$1 Trillion Dollar",
+      "sources": [
+        "dexscreener"
+      ],
+      "created_at": "2026-12-26T22:49:10Z",
+      "pool_addresses": [
+        "FE58hQfCyB2GGRtW9FscJvR3vHkxqhfSKtS5rgVZDAC9"
+      ],
+      "price_usd": 0.0009551,
+      "liquidity_usd": 64368.37,
+      "liquidity_by_source": {
+        "dexscreener": 64368.37
+      },
+      "liquidity_multiple_x_buy_size": 3218.419,
+      "buy_size_usd": 20.0,
+      "volume_m5": 76122.8,
+      "volume_h1": 476023.83,
+      "volume_h24": 476023.83,
+      "buys_m5": 1506,
+      "sells_m5": 489,
+      "price_change_m5": 30.23,
+      "price_change_h1": 1052.0,
+      "price_change_h24": 1052.0,
+      "authorities_ok": true,
+      "authorities_endpoint": "api.mainnet-beta.solana.com",
+      "mint_authority": null,
+      "freeze_authority": null,
+      "token_program": "spl-token-2022",
+      "token2022_risks": [],
+      "supply_ui": 997321957.7734,
+      "supply_source": "api.mainnet-beta.solana.com",
+      "holders_checked": true,
+      "top10_pct_ex_lp": 29.9534,
+      "top10_pct_raw": 30.1113,
+      "holder_source": "solana_rpc_getTokenLargestAccounts+getMultipleAccounts",
+      "holder_notes": "ex-LP excludes pool/bonding-curve/protocol program accounts; raw includes them",
+      "holders_sample": [
+        {
+          "address": "2rscSYkYdapbTAunqS1h6RaqHcSVBHeHfUEPkSkLP1za",
+          "owner": "QizWjbnkrQNJjikTJLoiN2huZNfUT2eHSHeZQYk2AoM",
+          "uiAmount": 31253281.940893,
+          "pct_of_supply": 3.1337,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "FK3HcECHhFdt4GhTWh23Fioeccu6why68mXbDgN3ZdzE",
+          "owner": "7THRPRiYAVuhVDm8W1N9rUU8Sz7imq8545FjRS2F2VNm",
+          "uiAmount": 31113423.115489,
+          "pct_of_supply": 3.1197,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "owevFpZFWvuZvhF12Xykve2ogPeJBtUUfhq7RbZCXby",
+          "owner": "3XjZf76QjyfkohQJW3bcGDYbQmMkbLrSnh928ohZXcCW",
+          "uiAmount": 30780427.45693,
+          "pct_of_supply": 3.0863,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "1sQkFwDNgd7L5ryuKRWVhZFthnFvLDqPaTHgnvtvjij",
+          "owner": "BLXwGaVPAJrcL4UhDs3EqJLir88vTTBp7JwApKkLs393",
+          "uiAmount": 30222167.709458,
+          "pct_of_supply": 3.0303,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "DvcCDfKGuS9Ri1ke9vuF5joXMugZARBWxz7vSmVAwKcB",
+          "owner": "7xAxCG9uZdzWPaRNe4ckEAz1LPnFt8PtSsoEefwsNTsJ",
+          "uiAmount": 30214281.830988,
+          "pct_of_supply": 3.0295,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "CGzFTkFQVMJqwBXayhv65pUo43HThCJyVkBHN286cxRG",
+          "owner": "FE58hQfCyB2GGRtW9FscJvR3vHkxqhfSKtS5rgVZDAC9",
+          "uiAmount": 30194109.020438,
+          "pct_of_supply": 3.0275,
+          "excluded": true,
+          "exclusion_reason": "pool_or_known_account"
+        },
+        {
+          "address": "9Bumj9SjqtzJuS8Rir7aBRHc9HwjdPtWsYxcs2tc6hCM",
+          "owner": "DUCfucnDadHjzs1g8zQffZyqKCQ6V1Vo6beHvSM9rZC2",
+          "uiAmount": 29687955.402305,
+          "pct_of_supply": 2.9768,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "4UrNebsmELggaS5KuMaEj38Dahx1ik6uA6qyAezw7NNj",
+          "owner": "Dut2zhmYZkdyXwLhed5in7cT6DSNPDFJNJkKm67p8ow6",
+          "uiAmount": 29094835.176035,
+          "pct_of_supply": 2.9173,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "58cpw2zFSHmrcKxsiZU9EgEvmQGzmUFnES5ZmbcrUSKK",
+          "owner": "7r8Y7inTWiET6aXcT2RoSDNNdAVBmRfBcL5NK2begPdC",
+          "uiAmount": 29073989.947508,
+          "pct_of_supply": 2.9152,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "F9EjaAqumvbXs4o4kvvhno1Xfbrm1MPJtrVtCA87cHYD",
+          "owner": "AoH19a8V5sBUhL7ZhdZfQGHU1S9igU37BG3ZkRGJbsQ2",
+          "uiAmount": 28672428.447572,
+          "pct_of_supply": 2.8749,
+          "excluded": false,
+          "exclusion_reason": null
+        }
+      ],
+      "signal_score": 87.39,
+      "signal_breakdown": {
+        "volume_surge_pts": 22.39,
+        "buy_sell_pressure_pts": 30.0,
+        "price_momentum_pts": 35.0,
+        "volume_detail": {
+          "volume_m5": 76122.8,
+          "volume_h1": 476023.83,
+          "surge_ratio_5m_runrate_vs_1h": 1.919
+        },
+        "buy_sell_detail": {
+          "basis": "m5",
+          "buys": 1506,
+          "sells": 489,
+          "buy_ratio": 0.755
+        },
+        "momentum_detail": {
+          "m5_pct": 30.23,
+          "h1_pct": 1052.0,
+          "h24_pct": 1052.0,
+          "m5_pts": 15.0,
+          "h1_pts": 12.0,
+          "h24_pts": 8.0
+        }
+      },
+      "checks": [
+        {
+          "gate": "RISK_LIQUIDITY",
+          "passed": true,
+          "reason": "RISK: liquidity $64,368.37 = 3218.42x buy size $20.00 (>= 10x)",
+          "numbers": {
+            "liquidity_usd": 64368.37,
+            "buy_size_usd": 20.0,
+            "threshold_usd": 200.0,
+            "liquidity_multiple": 3218.42
+          }
+        },
+        {
+          "gate": "RUG_AUTHORITY",
+          "passed": true,
+          "reason": "RUG: mint_authority=null, freeze_authority=null, no dangerous Token-2022 extensions",
+          "numbers": {
+            "mint_authority": null,
+            "freeze_authority": null,
+            "token2022_risks": []
+          }
+        },
+        {
+          "gate": "WHALE_TOP10",
+          "passed": false,
+          "reason": "WHALE: top-10 holders ex-LP 29.95% > 22% (raw incl. LP/pool 30.11%) [source: solana_rpc_getTokenLargestAccounts+getMultipleAccounts]",
+          "numbers": {
+            "top10_pct_ex_lp": 29.95,
+            "top10_pct_raw": 30.11,
+            "holder_source": "solana_rpc_getTokenLargestAccounts+getMultipleAccounts",
+            "max_top10_pct": 22.0
+          }
+        }
+      ],
+      "gates_passed": false,
+      "verdict": "VETOED",
+      "verdict_reasons": [
+        "WHALE: top-10 holders ex-LP 29.95% > 22% (raw incl. LP/pool 30.11%) [source: solana_rpc_getTokenLargestAccounts+getMultipleAccounts]"
+      ],
+      "veto_reasons": [
+        "WHALE: top-10 holders ex-LP 29.95% > 22% (raw incl. LP/pool 30.11%) [source: solana_rpc_getTokenLargestAccounts+getMultipleAccounts]"
+      ],
+      "entry": null
+    },
+    {
+      "mint": "2qTro7ZyghAV1mGFVfboxtjBjSDwd32U6Pf69ThEpump",
+      "symbol": "$1PILLY",
+      "name": "One Dollar Pilly",
+      "sources": [
+        "dexscreener"
+      ],
+      "created_at": "2026-12-26T21:35:56Z",
+      "pool_addresses": [
+        "2s3q4rGCtwZju46dRbhrfum1CNfW4XseGEsk8k9FPji5"
+      ],
+      "price_usd": 0.0006258,
+      "liquidity_usd": 51809.79,
+      "liquidity_by_source": {
+        "dexscreener": 51809.79
+      },
+      "liquidity_multiple_x_buy_size": 2590.49,
+      "buy_size_usd": 20.0,
+      "volume_m5": 33198.72,
+      "volume_h1": 200076.83,
+      "volume_h24": 515751.29,
+      "buys_m5": 1076,
+      "sells_m5": 553,
+      "price_change_m5": -8.46,
+      "price_change_h1": 79.83,
+      "price_change_h24": 2187.0,
+      "authorities_ok": true,
+      "authorities_endpoint": "api.mainnet-beta.solana.com",
+      "mint_authority": null,
+      "freeze_authority": null,
+      "token_program": "spl-token-2022",
+      "token2022_risks": [],
+      "supply_ui": 993728660.0349,
+      "supply_source": "api.mainnet-beta.solana.com",
+      "holders_checked": true,
+      "top10_pct_ex_lp": 19.6472,
+      "top10_pct_raw": 21.8225,
+      "holder_source": "solana_rpc_getTokenLargestAccounts+getMultipleAccounts",
+      "holder_notes": "ex-LP excludes pool/bonding-curve/protocol program accounts; raw includes them",
+      "holders_sample": [
+        {
+          "address": "5G1XPrUu2795yfcCGX8p2Xrk52bcTYCo2gTbBdrR9w5n",
+          "owner": "2s3q4rGCtwZju46dRbhrfum1CNfW4XseGEsk8k9FPji5",
+          "uiAmount": 40829747.556708,
+          "pct_of_supply": 4.1087,
+          "excluded": true,
+          "exclusion_reason": "pool_or_known_account"
+        },
+        {
+          "address": "AUSDZ6hCBCXKUMHn9YzLgYLPfiT9yFZfFmLrexS5S6ot",
+          "owner": "HSkHiTyWLtYdinY88RizPnGscbNFRuRx497W2bAFJmcp",
+          "uiAmount": 20046363.770302,
+          "pct_of_supply": 2.0173,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "BYiVWKQHNNUM5Yc4EZGnitcSugpBWRo8ukaCgcQeGqN7",
+          "owner": "4scg1zjDNLT8XvpuMQbVyZPRk1Qjsg3rkvJFx6scvMq7",
+          "uiAmount": 19751172.346689,
+          "pct_of_supply": 1.9876,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "BsJ4Ba1ikL7sWZ9hyiE9JxrwBc6tsZmMLuHwtjCYYVNy",
+          "owner": "8WMhaPJKNk9BmxU6YKSxBTA4xiyNMdk8ddBtY4hEdr7Y",
+          "uiAmount": 19662476.738021,
+          "pct_of_supply": 1.9787,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "66TgnUau2rL6Td9Nbj9gEttwdEmCpjbdsCACE3pg6UjH",
+          "owner": "8eY6iYAGF8ve4qUtYk643wpw27GHb51v9LvAhZ3mfvAn",
+          "uiAmount": 19588283.093888,
+          "pct_of_supply": 1.9712,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "AzKboSeswAcktGb57hTefMhZtpk6NsDzcPzQKZKDjKUw",
+          "owner": "FrDpXLxpfshHeRqXjBaN3ehDk6CkAkf8Lj1b6pgdhiCg",
+          "uiAmount": 19460339.617227,
+          "pct_of_supply": 1.9583,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "BRLVfus3dBkZ377LFya2ij3svjXAyKAgiRjrTLkaRjwJ",
+          "owner": "3im4Uzt3JiE3xvPSo4YfGmCMccwJcfoZz6pUtpVet6rQ",
+          "uiAmount": 19445098.710834,
+          "pct_of_supply": 1.9568,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "CViRhFvsXjYwVL33QmRu62Li9ur519krQ7941G1qHdQg",
+          "owner": "7oN5FggPadyMXyCLqTRBgr8X1JbL8RxVocsVgHfhTafh",
+          "uiAmount": 19419977.074308,
+          "pct_of_supply": 1.9543,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "Hf2Ti1zVViYWJ72tBnVwRxSgbpjNNXBFDa8WcJoBh67g",
+          "owner": "J93E6zDwUoaCMeiLavrtCGf2gt3Wi1C1oYs5UQurm6s4",
+          "uiAmount": 19354779.490478,
+          "pct_of_supply": 1.9477,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "4u6AhsdVjgdp3unEmdSr8eTM2wo9oofEKQ7HxRBTW8UV",
+          "owner": "2MpbvBtL8duQcuK653pq1piUj2KEoTzokpYdpDE7Fuzv",
+          "uiAmount": 19297902.617446,
+          "pct_of_supply": 1.942,
+          "excluded": false,
+          "exclusion_reason": null
+        }
+      ],
+      "signal_score": 70.27,
+      "signal_breakdown": {
+        "volume_surge_pts": 23.23,
+        "buy_sell_pressure_pts": 27.04,
+        "price_momentum_pts": 20.0,
+        "volume_detail": {
+          "volume_m5": 33198.72,
+          "volume_h1": 200076.83,
+          "surge_ratio_5m_runrate_vs_1h": 1.991
+        },
+        "buy_sell_detail": {
+          "basis": "m5",
+          "buys": 1076,
+          "sells": 553,
+          "buy_ratio": 0.661
+        },
+        "momentum_detail": {
+          "m5_pct": -8.46,
+          "h1_pct": 79.83,
+          "h24_pct": 2187.0,
+          "m5_pts": 0.0,
+          "h1_pts": 12.0,
+          "h24_pts": 8.0
+        }
+      },
+      "checks": [
+        {
+          "gate": "RISK_LIQUIDITY",
+          "passed": true,
+          "reason": "RISK: liquidity $51,809.79 = 2590.49x buy size $20.00 (>= 10x)",
+          "numbers": {
+            "liquidity_usd": 51809.79,
+            "buy_size_usd": 20.0,
+            "threshold_usd": 200.0,
+            "liquidity_multiple": 2590.49
+          }
+        },
+        {
+          "gate": "RUG_AUTHORITY",
+          "passed": true,
+          "reason": "RUG: mint_authority=null, freeze_authority=null, no dangerous Token-2022 extensions",
+          "numbers": {
+            "mint_authority": null,
+            "freeze_authority": null,
+            "token2022_risks": []
+          }
+        },
+        {
+          "gate": "WHALE_TOP10",
+          "passed": true,
+          "reason": "WHALE: top-10 holders ex-LP 19.65% <= 22% (raw incl. LP/pool 21.82%) [source: solana_rpc_getTokenLargestAccounts+getMultipleAccounts]",
+          "numbers": {
+            "top10_pct_ex_lp": 19.65,
+            "top10_pct_raw": 21.82,
+            "holder_source": "solana_rpc_getTokenLargestAccounts+getMultipleAccounts",
+            "max_top10_pct": 22.0
+          }
+        }
+      ],
+      "gates_passed": true,
+      "verdict": "PASSED_NO_ENTRY",
+      "verdict_reasons": [
+        "max open positions 3 reached"
+      ],
+      "veto_reasons": [],
+      "entry": null
+    },
+    {
+      "mint": "HXfBbBtH3UDrAp1wkd23JXwrqW8EaAo8Vgh9aG17pump",
+      "symbol": "BELIEVE",
+      "name": "Believe In $1",
+      "sources": [
+        "dexscreener"
+      ],
+      "created_at": "2026-12-26T22:05:18Z",
+      "pool_addresses": [
+        "7yH55VqpuYdHhfzvkwTGDyw1Y1JSdJkaQLVeagoMRGtZ"
+      ],
+      "price_usd": 0.0003282,
+      "liquidity_usd": 37282.26,
+      "liquidity_by_source": {
+        "dexscreener": 37282.26
+      },
+      "liquidity_multiple_x_buy_size": 1864.113,
+      "buy_size_usd": 20.0,
+      "volume_m5": 18800.57,
+      "volume_h1": 502230.97,
+      "volume_h24": 502230.97,
+      "buys_m5": 437,
+      "sells_m5": 132,
+      "price_change_m5": 19.66,
+      "price_change_h1": 346.0,
+      "price_change_h24": 346.0,
+      "authorities_ok": true,
+      "authorities_endpoint": "api.mainnet-beta.solana.com",
+      "mint_authority": null,
+      "freeze_authority": null,
+      "token_program": "spl-token-2022",
+      "token2022_risks": [],
+      "supply_ui": 995083456.9502,
+      "supply_source": "api.mainnet-beta.solana.com",
+      "holders_checked": true,
+      "top10_pct_ex_lp": 9.7565,
+      "top10_pct_raw": 14.5292,
+      "holder_source": "solana_rpc_getTokenLargestAccounts+getMultipleAccounts",
+      "holder_notes": "ex-LP excludes pool/bonding-curve/protocol program accounts; raw includes them",
+      "holders_sample": [
+        {
+          "address": "8KgvFEyZPfaCzR67z35iSUDQEdhyaxEyHWBPbYr6KL7y",
+          "owner": "7yH55VqpuYdHhfzvkwTGDyw1Y1JSdJkaQLVeagoMRGtZ",
+          "uiAmount": 57088869.439264,
+          "pct_of_supply": 5.7371,
+          "excluded": true,
+          "exclusion_reason": "pool_or_known_account"
+        },
+        {
+          "address": "D1hjDW8oaN5SjP46tth2K9d7pF5t5oBUBKXU8BebtVZb",
+          "owner": "FPqTyBf38JKdky4e9YFdp5uWMuXQghdqV4iAshvX6ZiA",
+          "uiAmount": 9832221.685568,
+          "pct_of_supply": 0.9881,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "5xTdM3AERLqiZCroGyJcGBv9LpU1H6msJKKNugvCr9gh",
+          "owner": "8apEeNdgUmeoGFK1Lvzwtx8Fh5x8WGsgBvj5xBMEjFDt",
+          "uiAmount": 9782426.290716,
+          "pct_of_supply": 0.9831,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "Ehosd5KvjuqYSeabbM7DPhGbUD8ab1SUAoLXco9J8WcV",
+          "owner": "14gdeoGSRgVSZ5XaggtXifyi6h7yXHuQnt4p4kbBTH5m",
+          "uiAmount": 9745977.902669,
+          "pct_of_supply": 0.9794,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "4u8MJPfATrzgvkcuZK1fKHiFyUGtjq53SwAtScAAgudP",
+          "owner": "D3zSNnhd9ZYJqCCE6v5v1iP7TJaFEDvadEez1W7SKFyM",
+          "uiAmount": 9729915.236014,
+          "pct_of_supply": 0.9778,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "D75GLUnGffQA4sNHNxNhyJeBAFCRjiahiw27YfguiAf4",
+          "owner": "HCLJC5hKa8veorodPxM5mMoVhGwcFxBKr88KmZ2kcgL8",
+          "uiAmount": 9705821.286297,
+          "pct_of_supply": 0.9754,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "66XmDDY7zaEQksxhDunhdrR45rcbXN3pWdM1bDCoq8oU",
+          "owner": "62b7QmvHMtnZ7c8CmFHFTTKYATe6QacRXYGxqmbkpGke",
+          "uiAmount": 9690278.961518,
+          "pct_of_supply": 0.9738,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "2mP81LypTQ627Swiw427mNDPbTWs7cKUVWLacuM6Pmr7",
+          "owner": "6wpmELTHQFz4Q4dyQVS7RTpaHqzjAj7U9mWsm99nn1Lx",
+          "uiAmount": 9685757.305404,
+          "pct_of_supply": 0.9734,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "8FAmSAmBmFYHzSwb96ULToWST3UMxWsXaCuX85ddi8K6",
+          "owner": "FLf2RQMEH2QmBSR4ss58SvEk7umCdCDmi4bHCgjrYxWA",
+          "uiAmount": 9678883.102954,
+          "pct_of_supply": 0.9727,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "3bHPoDvLEGt4Au8MDkiZPS6K77czDgD3bsgzaEqmcCjJ",
+          "owner": "E7SGdPtw9GT2WmKxnBN3ayrpqLSsqUYoqqZng33NbjMG",
+          "uiAmount": 9637356.477734,
+          "pct_of_supply": 0.9685,
+          "excluded": false,
+          "exclusion_reason": null
+        }
+      ],
+      "signal_score": 70.24,
+      "signal_breakdown": {
+        "volume_surge_pts": 5.24,
+        "buy_sell_pressure_pts": 30.0,
+        "price_momentum_pts": 35.0,
+        "volume_detail": {
+          "volume_m5": 18800.57,
+          "volume_h1": 502230.97,
+          "surge_ratio_5m_runrate_vs_1h": 0.449
+        },
+        "buy_sell_detail": {
+          "basis": "m5",
+          "buys": 437,
+          "sells": 132,
+          "buy_ratio": 0.768
+        },
+        "momentum_detail": {
+          "m5_pct": 19.66,
+          "h1_pct": 346.0,
+          "h24_pct": 346.0,
+          "m5_pts": 15.0,
+          "h1_pts": 12.0,
+          "h24_pts": 8.0
+        }
+      },
+      "checks": [
+        {
+          "gate": "RISK_LIQUIDITY",
+          "passed": true,
+          "reason": "RISK: liquidity $37,282.26 = 1864.11x buy size $20.00 (>= 10x)",
+          "numbers": {
+            "liquidity_usd": 37282.26,
+            "buy_size_usd": 20.0,
+            "threshold_usd": 200.0,
+            "liquidity_multiple": 1864.11
+          }
+        },
+        {
+          "gate": "RUG_AUTHORITY",
+          "passed": true,
+          "reason": "RUG: mint_authority=null, freeze_authority=null, no dangerous Token-2022 extensions",
+          "numbers": {
+            "mint_authority": null,
+            "freeze_authority": null,
+            "token2022_risks": []
+          }
+        },
+        {
+          "gate": "WHALE_TOP10",
+          "passed": true,
+          "reason": "WHALE: top-10 holders ex-LP 9.76% <= 22% (raw incl. LP/pool 14.53%) [source: solana_rpc_getTokenLargestAccounts+getMultipleAccounts]",
+          "numbers": {
+            "top10_pct_ex_lp": 9.76,
+            "top10_pct_raw": 14.53,
+            "holder_source": "solana_rpc_getTokenLargestAccounts+getMultipleAccounts",
+            "max_top10_pct": 22.0
+          }
+        }
+      ],
+      "gates_passed": true,
+      "verdict": "PASSED_NO_ENTRY",
+      "verdict_reasons": [
+        "max open positions 3 reached"
+      ],
+      "veto_reasons": [],
+      "entry": null
+    },
+    {
+      "mint": "BgHCnHmCWa9hsC9s9LaBuVCoLv36wNp2FRp57V3vpump",
+      "symbol": "ZAPP",
+      "name": "ZAPP",
+      "sources": [
+        "dexscreener"
+      ],
+      "created_at": "2026-12-26T21:14:33Z",
+      "pool_addresses": [
+        "3aiEGbkg4NZaM4kteuTLn5v67vQBAqTPXduMv8QLnBXA"
+      ],
+      "price_usd": 0.0002938,
+      "liquidity_usd": 35439.39,
+      "liquidity_by_source": {
+        "dexscreener": 35439.39
+      },
+      "liquidity_multiple_x_buy_size": 1771.969,
+      "buy_size_usd": 20.0,
+      "volume_m5": 11104.47,
+      "volume_h1": 229242.62,
+      "volume_h24": 587679.36,
+      "buys_m5": 112,
+      "sells_m5": 54,
+      "price_change_m5": -34.65,
+      "price_change_h1": 37.78,
+      "price_change_h24": 421.0,
+      "authorities_ok": true,
+      "authorities_endpoint": "api.mainnet-beta.solana.com",
+      "mint_authority": null,
+      "freeze_authority": null,
+      "token_program": "spl-token-2022",
+      "token2022_risks": [],
+      "supply_ui": 990759948.397,
+      "supply_source": "api.mainnet-beta.solana.com",
+      "holders_checked": true,
+      "top10_pct_ex_lp": 4.0338,
+      "top10_pct_raw": 9.7684,
+      "holder_source": "solana_rpc_getTokenLargestAccounts+getMultipleAccounts",
+      "holder_notes": "ex-LP excludes pool/bonding-curve/protocol program accounts; raw includes them",
+      "holders_sample": [
+        {
+          "address": "4715YvJnrrQRSxdaNzmPXrh7y5XbsYm8gD66gZevBHaf",
+          "owner": "3aiEGbkg4NZaM4kteuTLn5v67vQBAqTPXduMv8QLnBXA",
+          "uiAmount": 60778854.972936,
+          "pct_of_supply": 6.1346,
+          "excluded": true,
+          "exclusion_reason": "pool_or_known_account"
+        },
+        {
+          "address": "84qN5bK2MCUVGxDAdDT5TpsqAsHoNzfvSd8tDQX72Mri",
+          "owner": "2PdpSzt23cQoFBzasZbjqaNsB4fhb3WhfWxKgmCqfpMb",
+          "uiAmount": 4038060.41136,
+          "pct_of_supply": 0.4076,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "BeX4QcqKzDHsN7m5KoPn8mGqNnzYKiAhwdVYFfjNAyRt",
+          "owner": "5VB96CtgZggSD6oLBA3gPTmemDYAKx15JqFxCKd7s7fb",
+          "uiAmount": 4013783.304259,
+          "pct_of_supply": 0.4051,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "5fQeazjzEP4N1D7rMe9u5Z9DexEmSKuLTWBCpPa9Yaac",
+          "owner": "AMM5xM7zvWNEhUQVpaj3aFagp1NMkXsw3aRo76Pvc1He",
+          "uiAmount": 4009819.521061,
+          "pct_of_supply": 0.4047,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "4Yfm43xUg6cjvnPo3PwyoSey34NHnYBey3vSCPvG7nBu",
+          "owner": "F7vADxbJHyZhvEZ9MQnCQWYpuozm5o18FZuZ9hdk5eia",
+          "uiAmount": 4007624.619809,
+          "pct_of_supply": 0.4045,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "GKXzpyXdNdyrHCmWasGws1TmybmDxJsfnuq5XsUQf56C",
+          "owner": "EVDxraAW3sB5aekQN3gDAfpsFvP5kVKbSEyQBGGN3fuB",
+          "uiAmount": 4004807.321589,
+          "pct_of_supply": 0.4042,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "9B1RuuEfubmDdcHyYmGU9ZoVEew5rtN4he8wznoLDJBw",
+          "owner": "4Lv7dny5b2kwkGm6SzrrTXkJAbeDxwAjjb9hVVtWZ5D7",
+          "uiAmount": 3996364.496762,
+          "pct_of_supply": 0.4034,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "5xR1t6pBaPKPvshjGNNt3jtaXdrNM32auvTphg6aLWQd",
+          "owner": "HzGdvTZVMz2oSpmYqk4U1j9Pv6BZtpJkdU7qngcm5JHN",
+          "uiAmount": 3978776.917916,
+          "pct_of_supply": 0.4016,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "AQn2PhKiUvgLaGKziBvKn9ntNpeohjCYi6yUXtdJ8fRU",
+          "owner": "71k1zDjMdAsYD3PHEznjkzkhoXcTXurumffM2Nk1qLVk",
+          "uiAmount": 3977693.342945,
+          "pct_of_supply": 0.4015,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "4P6f1VCK9vXiwHtv1upwmdRTLmJEeRiDbELyLWsSGxDe",
+          "owner": "D9auJcDbLECfRSF6kpX2ZGW16ZGXmgARuQ9xA7gSnQYH",
+          "uiAmount": 3975398.385918,
+          "pct_of_supply": 0.4012,
+          "excluded": false,
+          "exclusion_reason": null
+        }
+      ],
+      "signal_score": 54.88,
+      "signal_breakdown": {
+        "volume_surge_pts": 6.78,
+        "buy_sell_pressure_pts": 28.1,
+        "price_momentum_pts": 20.0,
+        "volume_detail": {
+          "volume_m5": 11104.47,
+          "volume_h1": 229242.62,
+          "surge_ratio_5m_runrate_vs_1h": 0.581
+        },
+        "buy_sell_detail": {
+          "basis": "m5",
+          "buys": 112,
+          "sells": 54,
+          "buy_ratio": 0.675
+        },
+        "momentum_detail": {
+          "m5_pct": -34.65,
+          "h1_pct": 37.78,
+          "h24_pct": 421.0,
+          "m5_pts": 0.0,
+          "h1_pts": 12.0,
+          "h24_pts": 8.0
+        }
+      },
+      "checks": [
+        {
+          "gate": "RISK_LIQUIDITY",
+          "passed": true,
+          "reason": "RISK: liquidity $35,439.39 = 1771.97x buy size $20.00 (>= 10x)",
+          "numbers": {
+            "liquidity_usd": 35439.39,
+            "buy_size_usd": 20.0,
+            "threshold_usd": 200.0,
+            "liquidity_multiple": 1771.97
+          }
+        },
+        {
+          "gate": "RUG_AUTHORITY",
+          "passed": true,
+          "reason": "RUG: mint_authority=null, freeze_authority=null, no dangerous Token-2022 extensions",
+          "numbers": {
+            "mint_authority": null,
+            "freeze_authority": null,
+            "token2022_risks": []
+          }
+        },
+        {
+          "gate": "WHALE_TOP10",
+          "passed": true,
+          "reason": "WHALE: top-10 holders ex-LP 4.03% <= 22% (raw incl. LP/pool 9.77%) [source: solana_rpc_getTokenLargestAccounts+getMultipleAccounts]",
+          "numbers": {
+            "top10_pct_ex_lp": 4.03,
+            "top10_pct_raw": 9.77,
+            "holder_source": "solana_rpc_getTokenLargestAccounts+getMultipleAccounts",
+            "max_top10_pct": 22.0
+          }
+        }
+      ],
+      "gates_passed": true,
+      "verdict": "PASSED_NO_ENTRY",
+      "verdict_reasons": [
+        "SIGNAL score 54.9 < threshold 55.0"
+      ],
+      "veto_reasons": [],
+      "entry": null
+    },
+    {
+      "mint": "7bu3x7hmxW7XHiWEj2zNPM3cNDvcV9Et82X7wBjzbonk",
+      "symbol": "Shrimpy",
+      "name": "Shrimpy / SOL",
+      "sources": [
+        "geckoterminal"
+      ],
+      "created_at": "2026-12-26T22:57:45Z",
+      "pool_addresses": [
+        "262zfJCMbCBYpkUHhqSFDMBK1M5a5aUr3XHRdfzPvRuJ"
+      ],
+      "price_usd": 0.028062628226034666,
+      "liquidity_usd": 29108.3099,
+      "liquidity_by_source": {
+        "geckoterminal": 29108.3099
+      },
+      "liquidity_multiple_x_buy_size": 1455.415,
+      "buy_size_usd": 20.0,
+      "volume_m5": 14602.3007911782,
+      "volume_h1": 14602.3007911782,
+      "volume_h24": 14602.3007911782,
+      "buys_m5": 72,
+      "sells_m5": 27,
+      "price_change_m5": 31.284,
+      "price_change_h1": 31.284,
+      "price_change_h24": 31.284,
+      "authorities_ok": true,
+      "authorities_endpoint": "api.mainnet-beta.solana.com",
+      "mint_authority": null,
+      "freeze_authority": null,
+      "token_program": "spl-token-2022",
+      "token2022_risks": [],
+      "supply_ui": 600000.0,
+      "supply_source": "api.mainnet-beta.solana.com",
+      "holders_checked": true,
+      "top10_pct_ex_lp": 8.0405,
+      "top10_pct_raw": 93.7487,
+      "holder_source": "rugcheck_topHolders_fallback",
+      "holder_notes": "RPC getTokenLargestAccounts rate-limited; RugCheck indexed topHolders used and labeled",
+      "holders_sample": [
+        {
+          "address": "BDRg2y5CjD1M6MTKKmF74JTnLmNqrefJdAtG7ZBB1AYt",
+          "owner": "262zfJCMbCBYpkUHhqSFDMBK1M5a5aUr3XHRdfzPvRuJ",
+          "uiAmount": 517462.105632,
+          "pct_of_supply": 86.2437,
+          "excluded": true,
+          "exclusion_reason": "pool_or_known_account"
+        },
+        {
+          "address": "8R8mYuryfUoSZUt3oocKqvjTPKo1maJuwac1uhpSL8z7",
+          "owner": "3DmYqhsYbY74TrVxKgsjgJPukPuKqc4AcMGaK7rcmRhY",
+          "uiAmount": 7612.45135,
+          "pct_of_supply": 1.2687,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "2zWGpWD7rcLDFG5uTFZr32jpz2TfRRbkAMpivn8byae7",
+          "owner": "6oN8vaKzFaV565AkZ4p7tNLxVCYe2DXUtYwMxVjHvD7y",
+          "uiAmount": 5911.329712,
+          "pct_of_supply": 0.9852,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "3sGaZVvf5rEYiASJ3JSznzyN29w4LykYv3ZSAGUE8snC",
+          "owner": "EbJGAQx81X3GXFNfphiTBsW9oPnQzSYDp22BKCLWaLMn",
+          "uiAmount": 5735.80501,
+          "pct_of_supply": 0.956,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "aWkUAEgjMVVQ8p2948Tetdjjk3TgCo42py5xuZNyoCy",
+          "owner": "GmxciKhvr348LqUvvXRCYPbLh97khBLTk87kzV8gRoxi",
+          "uiAmount": 5351.035976,
+          "pct_of_supply": 0.8918,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "BQTuGmnFuW45wLZUT7RqmE8XB8ZNNQLqb7wwPMWZDNhG",
+          "owner": "FfJPdPd81KuPQzinoak4As28iixCPgBVQJg1tyZWKHoz",
+          "uiAmount": 5274.594518,
+          "pct_of_supply": 0.8791,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "3epSYh9ffmoC4RJEEJaeHWiifZw6N6J9cP8KDbHY9shy",
+          "owner": "3UKX52xruZ5vVEYdSveEey22Do18GsQCeGGnrq8ArKhj",
+          "uiAmount": 4343.919881,
+          "pct_of_supply": 0.724,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "HS1te5CbEnZqYc3HpXcrpXTL6jihweEq3xrFKBfUgGEV",
+          "owner": "5niwAzyK2T2FAXTzrLqrUSRcVF5Pea8nhNxufqpbYNhd",
+          "uiAmount": 3753.421466,
+          "pct_of_supply": 0.6256,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "73ybPw1vixa8x4KFtBYvmT5XLb3uqfGknsvWYV1YiZ2a",
+          "owner": "BfxHnQsW2dQkyiKqGg4Xayz6hVTG7WN5b4K55LvHQjhx",
+          "uiAmount": 3549.635385,
+          "pct_of_supply": 0.5916,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "9vCuND6B9hNt31mNJzX2TbVUbaDenGAShQvRQphn5ygT",
+          "owner": "G3W6aBswAM11y95TLTvhAdF6z3bcohsLfkNDNaGmoUCC",
+          "uiAmount": 3497.643634,
+          "pct_of_supply": 0.5829,
+          "excluded": false,
+          "exclusion_reason": null
+        }
+      ],
+      "signal_score": 99.41,
+      "signal_breakdown": {
+        "volume_surge_pts": 35.0,
+        "buy_sell_pressure_pts": 30.0,
+        "price_momentum_pts": 34.41,
+        "volume_detail": {
+          "volume_m5": 14602.3,
+          "volume_h1": 14602.3,
+          "surge_ratio_5m_runrate_vs_1h": 12.0
+        },
+        "buy_sell_detail": {
+          "basis": "m5",
+          "buys": 72,
+          "sells": 27,
+          "buy_ratio": 0.727
+        },
+        "momentum_detail": {
+          "m5_pct": 31.28,
+          "h1_pct": 31.28,
+          "h24_pct": 31.28,
+          "m5_pts": 15.0,
+          "h1_pts": 12.0,
+          "h24_pts": 7.41
+        }
+      },
+      "checks": [
+        {
+          "gate": "RISK_LIQUIDITY",
+          "passed": true,
+          "reason": "RISK: liquidity $29,108.31 = 1455.42x buy size $20.00 (>= 10x)",
+          "numbers": {
+            "liquidity_usd": 29108.31,
+            "buy_size_usd": 20.0,
+            "threshold_usd": 200.0,
+            "liquidity_multiple": 1455.42
+          }
+        },
+        {
+          "gate": "RUG_AUTHORITY",
+          "passed": true,
+          "reason": "RUG: mint_authority=null, freeze_authority=null, no dangerous Token-2022 extensions",
+          "numbers": {
+            "mint_authority": null,
+            "freeze_authority": null,
+            "token2022_risks": []
+          }
+        },
+        {
+          "gate": "WHALE_TOP10",
+          "passed": true,
+          "reason": "WHALE: top-10 holders ex-LP 8.04% <= 22% (raw incl. LP/pool 93.75%) [source: rugcheck_topHolders_fallback]",
+          "numbers": {
+            "top10_pct_ex_lp": 8.04,
+            "top10_pct_raw": 93.75,
+            "holder_source": "rugcheck_topHolders_fallback",
+            "max_top10_pct": 22.0
+          }
+        }
+      ],
+      "gates_passed": true,
+      "verdict": "PASSED_NO_ENTRY",
+      "verdict_reasons": [
+        "max open positions 3 reached"
+      ],
+      "veto_reasons": [],
+      "entry": null
+    },
+    {
+      "mint": "Hk6QdNTQJhHbzbaYUsLiy3iM4waa4AgdxsJg8mJivZq",
+      "symbol": "Memecoin",
+      "name": "Memecoin / SOL",
+      "sources": [
+        "geckoterminal",
+        "jupiter"
+      ],
+      "created_at": "2026-12-26T22:58:11Z",
+      "pool_addresses": [
+        "s5RvFJ1QQAnuCXDMPWyTg7BouxZdbi9GpeoGtVzBR33"
+      ],
+      "price_usd": 1.310094136145509e-05,
+      "liquidity_usd": 24181.8947,
+      "liquidity_by_source": {
+        "geckoterminal": 24181.8947,
+        "jupiter": 12256.857551064671
+      },
+      "liquidity_multiple_x_buy_size": 1209.095,
+      "buy_size_usd": 20.0,
+      "volume_m5": 3414.2764990889,
+      "volume_h1": 3414.2764990889,
+      "volume_h24": 3414.2764990889,
+      "buys_m5": 46,
+      "sells_m5": 11,
+      "price_change_m5": 5.656,
+      "price_change_h1": 5.656,
+      "price_change_h24": 5.656,
+      "authorities_ok": true,
+      "authorities_endpoint": "api.mainnet-beta.solana.com",
+      "mint_authority": null,
+      "freeze_authority": null,
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "token2022_risks": [],
+      "supply_ui": 1000000000.0,
+      "supply_source": "api.mainnet-beta.solana.com",
+      "holders_checked": true,
+      "top10_pct_ex_lp": 6.4824,
+      "top10_pct_raw": 98.497,
+      "holder_source": "rugcheck_topHolders_fallback",
+      "holder_notes": "RPC getTokenLargestAccounts rate-limited; RugCheck indexed topHolders used and labeled",
+      "holders_sample": [
+        {
+          "address": "Gu13JcRynxyxDHtqkg4R9rYtnLNy8JR5mX1ZDyQHcXT5",
+          "owner": "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC",
+          "uiAmount": 922246998.57903,
+          "pct_of_supply": 92.2247,
+          "excluded": true,
+          "exclusion_reason": "pool_or_known_account"
+        },
+        {
+          "address": "6wG1fcZHnGNCSm5QwqTdpPTVDVvn6vkHJBrSp816zWhg",
+          "owner": "5VAvvp33VKy64mwqipXLtLmFR2SA4FhX7JpjAfMWqYWn",
+          "uiAmount": 30041274.79148,
+          "pct_of_supply": 3.0041,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "AXXaNJ5wLoGM5nuh2aczp5UNsWwhHkJSCXsLuTDM8Cbq",
+          "owner": "EXoDsd3ZvLUpTXHdiyQB523RG3hSLNB5e3UexhNkR2Uc",
+          "uiAmount": 6312824.507762,
+          "pct_of_supply": 0.6313,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "FtjTM85B7SLTYgWuvRzegX8dHCqud79jdk11GTFwA9Ld",
+          "owner": "Da8ZnoubG7DKXYVD69f5ijVcGNaQFERSGfs8Db6f857",
+          "uiAmount": 6214049.99386,
+          "pct_of_supply": 0.6214,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "92C2XagsQPDWKhqxmuDkwcXmc5LrPqeEpUY7QDm9K6pU",
+          "owner": "6fMYxFgpoqtpLRsvmmFLzpEmDtBuorMzzLY9qjDGmKiB",
+          "uiAmount": 4548267.200263,
+          "pct_of_supply": 0.4548,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "5hvJPj9YUiKb23w9oqwnCv5Fw1LXVHwto714hjEsnnAG",
+          "owner": "HvKka8epV3z3zywMW4vmMMuicG5m1L21cQxLJ6wuqx2P",
+          "uiAmount": 4316586.745953,
+          "pct_of_supply": 0.4317,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "8FMYmsk8qk3cyK7FLVnLguMLeNJ5fdsFzqrTtS4Zj6xB",
+          "owner": "4dKayGJHFJkqyMcJL9fz4jsrJif3Xuodgqzt5ooXBNQ4",
+          "uiAmount": 3104189.34559,
+          "pct_of_supply": 0.3104,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "GBWNpogfkmmrin16924phee1SjKNpJ81XZmBcKafUPGh",
+          "owner": "2FmkpFV1JPbjtn2Z53mYoxRfeFVo9sdATtzXPeYoG72S",
+          "uiAmount": 2976000.13765,
+          "pct_of_supply": 0.2976,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "8pmfySKtrPvrge9UznJvEx42vzjVMf77fLGtA7c3foJF",
+          "owner": "BiNT4izuNPBswssUhV8gpWAKzUAHoV5WhDtX7MExW6fr",
+          "uiAmount": 2779800.744528,
+          "pct_of_supply": 0.278,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "J7M6CpcPpG4cAjv7X9MnaVeZj5sZpSBcpLbomjZfUVTk",
+          "owner": "9PwK2UXJndZ5iktmVD5G2rmMEAxsEN1shdffhhoa8Zmh",
+          "uiAmount": 2429765.381867,
+          "pct_of_supply": 0.243,
+          "excluded": false,
+          "exclusion_reason": null
+        }
+      ],
+      "signal_score": 84.9,
+      "signal_breakdown": {
+        "volume_surge_pts": 35.0,
+        "buy_sell_pressure_pts": 30.0,
+        "price_momentum_pts": 19.9,
+        "volume_detail": {
+          "volume_m5": 3414.28,
+          "volume_h1": 3414.28,
+          "surge_ratio_5m_runrate_vs_1h": 12.0
+        },
+        "buy_sell_detail": {
+          "basis": "m5",
+          "buys": 46,
+          "sells": 11,
+          "buy_ratio": 0.807
+        },
+        "momentum_detail": {
+          "m5_pct": 5.66,
+          "h1_pct": 5.66,
+          "h24_pct": 5.66,
+          "m5_pts": 11.48,
+          "h1_pts": 5.11,
+          "h24_pts": 3.3
+        }
+      },
+      "checks": [
+        {
+          "gate": "RISK_LIQUIDITY",
+          "passed": true,
+          "reason": "RISK: liquidity $24,181.89 = 1209.09x buy size $20.00 (>= 10x)",
+          "numbers": {
+            "liquidity_usd": 24181.89,
+            "buy_size_usd": 20.0,
+            "threshold_usd": 200.0,
+            "liquidity_multiple": 1209.09
+          }
+        },
+        {
+          "gate": "RUG_AUTHORITY",
+          "passed": true,
+          "reason": "RUG: mint_authority=null, freeze_authority=null, no dangerous Token-2022 extensions",
+          "numbers": {
+            "mint_authority": null,
+            "freeze_authority": null,
+            "token2022_risks": []
+          }
+        },
+        {
+          "gate": "WHALE_TOP10",
+          "passed": true,
+          "reason": "WHALE: top-10 holders ex-LP 6.48% <= 22% (raw incl. LP/pool 98.50%) [source: rugcheck_topHolders_fallback]",
+          "numbers": {
+            "top10_pct_ex_lp": 6.48,
+            "top10_pct_raw": 98.5,
+            "holder_source": "rugcheck_topHolders_fallback",
+            "max_top10_pct": 22.0
+          }
+        }
+      ],
+      "gates_passed": true,
+      "verdict": "PASSED_NO_ENTRY",
+      "verdict_reasons": [
+        "max open positions 3 reached"
+      ],
+      "veto_reasons": [],
+      "entry": null
+    },
+    {
+      "mint": "B8BPbSkV9suF3aeJR6jonqR3ixmBTqXXuxtzgS4rp91E",
+      "symbol": "Memecoin",
+      "name": "Memecoin / SOL",
+      "sources": [
+        "geckoterminal"
+      ],
+      "created_at": "2026-12-26T22:57:55Z",
+      "pool_addresses": [
+        "Cn2AkTsYMJUeTBmA39F9rmLirZ6aopSNimETksDQ5v8N"
+      ],
+      "price_usd": 7.586423311006977e-05,
+      "liquidity_usd": 19596.5337,
+      "liquidity_by_source": {
+        "geckoterminal": 19596.5337
+      },
+      "liquidity_multiple_x_buy_size": 979.827,
+      "buy_size_usd": 20.0,
+      "volume_m5": 27837.3382293838,
+      "volume_h1": 27837.3382293838,
+      "volume_h24": 27837.3382293838,
+      "buys_m5": 103,
+      "sells_m5": 71,
+      "price_change_m5": -4.084,
+      "price_change_h1": -4.084,
+      "price_change_h24": -4.084,
+      "authorities_ok": true,
+      "authorities_endpoint": "api.mainnet-beta.solana.com",
+      "mint_authority": null,
+      "freeze_authority": null,
+      "token_program": "spl-token",
+      "token2022_risks": [],
+      "supply_ui": 1000000001.0,
+      "supply_source": "api.mainnet-beta.solana.com",
+      "holders_checked": true,
+      "top10_pct_ex_lp": 86.1162,
+      "top10_pct_raw": 97.7649,
+      "holder_source": "rugcheck_topHolders_fallback",
+      "holder_notes": "RPC getTokenLargestAccounts rate-limited; RugCheck indexed topHolders used and labeled",
+      "holders_sample": [
+        {
+          "address": "42FK6ZhYLYjfwZaeHmgRjX8Zqey1jWn4g9rWknkpQJoe",
+          "owner": "qq1SCyqWqjphTKsgjHnrpSvVmVandKWrornDymkpuFn",
+          "uiAmount": 855631900.738034,
+          "pct_of_supply": 85.5632,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "pRKP6NBf7yDKM5bpYbVvJ3agpokx3EqVn2eXEZyf5Xd",
+          "owner": "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC",
+          "uiAmount": 117053757.66318,
+          "pct_of_supply": 11.7054,
+          "excluded": true,
+          "exclusion_reason": "pool_or_known_account"
+        },
+        {
+          "address": "5xdZz7n8qHAEVCxZ15QHdjE15hhZnNXrSbFP2GLP4qo8",
+          "owner": "FhsLEo4eCUALyi89ZWPQtJaMuko2sUyq4HsmKgQeryVg",
+          "uiAmount": 701141.396974,
+          "pct_of_supply": 0.0701,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "BTYm4Am46y9XHt9oQ6Q9BMiqhw7Tibx7gnMRQNmsg6F8",
+          "owner": "CqFdqdMgRUnFHUPTyKKJ27FLeoGxpeBqo54DsJCMAxPB",
+          "uiAmount": 637400.217439,
+          "pct_of_supply": 0.0637,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "8ANsHtqFGjkH2XCvxkyJfuby57BA56s4R1TVvkLo1YMu",
+          "owner": "AUNYC1n13t9RoBdHLDudB6bWE6HX2ZRdECGJ18uXqGQC",
+          "uiAmount": 616019.823811,
+          "pct_of_supply": 0.0616,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "A3kVA4QdAkVgSgGqL7Eyt34Z31zXoyJsBtLJXnRMQtLP",
+          "owner": "HsiQUYbVCSwUsp7oV73WkD6gRz9N9uMJkpXLSJMtg4eE",
+          "uiAmount": 614968.352303,
+          "pct_of_supply": 0.0615,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "71zwPBCnZ3do5sEyxx6tY8ehUvXXWU8REhRHndhkx2tG",
+          "owner": "AVtByQMg2JSmypCdbgMARcxPq68myzAt72Xa5C87LW7Y",
+          "uiAmount": 610541.188891,
+          "pct_of_supply": 0.0611,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "AFYcNcGh7kJY8mpXv9sCA22EQMtBycrVjrQAQpKUphfV",
+          "owner": "G8pUasnYFwijhTac9AxKEnYC6fkPhmJbnxxdoooiuAK5",
+          "uiAmount": 603678.896573,
+          "pct_of_supply": 0.0604,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "5MTq6ZH5mJnhBgJy2cbBjbVxU4tth6o5G8XND92rv1Cq",
+          "owner": "81RFozK3hffzkjeoaEY9EYeo5sTqnXrJvQDh4jAL8Bbv",
+          "uiAmount": 598102.514788,
+          "pct_of_supply": 0.0598,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "GwiRRkRXTP3eJckZjWoH9wZvd7QzAhcptPYswfwcNb4C",
+          "owner": "GVtoytveA1sbjxv3Q92Ag7SmQ7NrfB4iRfsiiq4Yzn4Y",
+          "uiAmount": 581627.188407,
+          "pct_of_supply": 0.0582,
+          "excluded": false,
+          "exclusion_reason": null
+        }
+      ],
+      "signal_score": 59.08,
+      "signal_breakdown": {
+        "volume_surge_pts": 35.0,
+        "buy_sell_pressure_pts": 21.9,
+        "price_momentum_pts": 2.19,
+        "volume_detail": {
+          "volume_m5": 27837.34,
+          "volume_h1": 27837.34,
+          "surge_ratio_5m_runrate_vs_1h": 12.0
+        },
+        "buy_sell_detail": {
+          "basis": "m5",
+          "buys": 103,
+          "sells": 71,
+          "buy_ratio": 0.592
+        },
+        "momentum_detail": {
+          "m5_pct": -4.08,
+          "h1_pct": -4.08,
+          "h24_pct": -4.08,
+          "m5_pts": 0.0,
+          "h1_pts": 0.44,
+          "h24_pts": 1.75
+        }
+      },
+      "checks": [
+        {
+          "gate": "RISK_LIQUIDITY",
+          "passed": true,
+          "reason": "RISK: liquidity $19,596.53 = 979.83x buy size $20.00 (>= 10x)",
+          "numbers": {
+            "liquidity_usd": 19596.53,
+            "buy_size_usd": 20.0,
+            "threshold_usd": 200.0,
+            "liquidity_multiple": 979.83
+          }
+        },
+        {
+          "gate": "RUG_AUTHORITY",
+          "passed": true,
+          "reason": "RUG: mint_authority=null, freeze_authority=null, no dangerous Token-2022 extensions",
+          "numbers": {
+            "mint_authority": null,
+            "freeze_authority": null,
+            "token2022_risks": []
+          }
+        },
+        {
+          "gate": "WHALE_TOP10",
+          "passed": false,
+          "reason": "WHALE: top-10 holders ex-LP 86.12% > 22% (raw incl. LP/pool 97.76%) [source: rugcheck_topHolders_fallback]",
+          "numbers": {
+            "top10_pct_ex_lp": 86.12,
+            "top10_pct_raw": 97.76,
+            "holder_source": "rugcheck_topHolders_fallback",
+            "max_top10_pct": 22.0
+          }
+        }
+      ],
+      "gates_passed": false,
+      "verdict": "VETOED",
+      "verdict_reasons": [
+        "WHALE: top-10 holders ex-LP 86.12% > 22% (raw incl. LP/pool 97.76%) [source: rugcheck_topHolders_fallback]"
+      ],
+      "veto_reasons": [
+        "WHALE: top-10 holders ex-LP 86.12% > 22% (raw incl. LP/pool 97.76%) [source: rugcheck_topHolders_fallback]"
+      ],
+      "entry": null
+    },
+    {
+      "mint": "5aXKxK2JM4cezktAzzwu6oSL1BtivLyJa1byCSeFfork",
+      "symbol": "FORK",
+      "name": "Fork",
+      "sources": [
+        "dexscreener"
+      ],
+      "created_at": "2026-12-26T22:10:25Z",
+      "pool_addresses": [
+        "DTFyLxqJ6NXgKjP5JwmYgWy6LsJi9Fv3pP6bnJDGvduF"
+      ],
+      "price_usd": 6.002e-05,
+      "liquidity_usd": 17153.9,
+      "liquidity_by_source": {
+        "dexscreener": 17153.9
+      },
+      "liquidity_multiple_x_buy_size": 857.695,
+      "buy_size_usd": 20.0,
+      "volume_m5": 4928.79,
+      "volume_h1": 234782.48,
+      "volume_h24": 234782.48,
+      "buys_m5": 99,
+      "sells_m5": 62,
+      "price_change_m5": -5.16,
+      "price_change_h1": 143.0,
+      "price_change_h24": 143.0,
+      "authorities_ok": true,
+      "authorities_endpoint": "api.mainnet-beta.solana.com",
+      "mint_authority": null,
+      "freeze_authority": null,
+      "token_program": "spl-token",
+      "token2022_risks": [],
+      "supply_ui": 999999999.9782,
+      "supply_source": "api.mainnet-beta.solana.com",
+      "holders_checked": true,
+      "top10_pct_ex_lp": 21.5668,
+      "top10_pct_raw": 33.7528,
+      "holder_source": "rugcheck_topHolders_fallback",
+      "holder_notes": "RPC getTokenLargestAccounts rate-limited; RugCheck indexed topHolders used and labeled",
+      "holders_sample": [
+        {
+          "address": "924oRHCA4mGJUPqTHCU86wKN5rou5uX9ybcJLw4eUVt4",
+          "owner": "GpMZbSM2GgvTKHJirzeGfMFoaZ8UR2X7F4v8vHTvxFbL",
+          "uiAmount": 138926025.35418,
+          "pct_of_supply": 13.8926,
+          "excluded": true,
+          "exclusion_reason": "pool_or_known_account"
+        },
+        {
+          "address": "DYvtPxsgLYtsiu7izrBgU6Ta16AS9nr6ydqb6P4aMwDZ",
+          "owner": "7bwGevcZDG2nKueEUkQQCLjmGNQ5W59KC8tFaLYAHayQ",
+          "uiAmount": 28948430.817666,
+          "pct_of_supply": 2.8948,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "7bxnrwyWn7WWBdkiqZrFMxr2B5vfWHi5XNwTTn9daWpc",
+          "owner": "FTw1TTrLs13cyBVLcjrFcq9YYGr2q3zzsjQnM8gGMsYd",
+          "uiAmount": 28525442.53095,
+          "pct_of_supply": 2.8525,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "GRs95ntdcpWUPGyhGgL1nnYS7MxkBWU79cSyS7QjTVWX",
+          "owner": "5FnE3q4tcDkEjRGuHgcxoBLXoZjWXDE5xEpJyneHDc9g",
+          "uiAmount": 27667178.75705,
+          "pct_of_supply": 2.7667,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "GDRDiK8Z9GBkwUKTSwPMW9CtSK7ZtryRzVr3DagUmq5c",
+          "owner": "127zoLuhRMFkYY2nD5yjseANGW8vzqtY4Tb5dDjmqkHL",
+          "uiAmount": 21062771.906245,
+          "pct_of_supply": 2.1063,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "6nyPSC4LaSL79XZGVQz94usiBVhdHniYF8EjnPjihcJ5",
+          "owner": "BgQdt9zRco3aPPuJHAEFcir8jw8ZhY5KUsGLbeJZcKjf",
+          "uiAmount": 20085209.486902,
+          "pct_of_supply": 2.0085,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "4TQzpngaNjdETmQj1v6LHUrLte4VXTncRYNi1b5JScos",
+          "owner": "GSnZsKJS62jMckdyUmcJtLzZPAL19VDLihsyed1oqJx7",
+          "uiAmount": 19044167.394344,
+          "pct_of_supply": 1.9044,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "ADezFpFHhiYRTnsbbkpeGwTbEmoSG3ykuGqaHFyReqYo",
+          "owner": "BP4WmJxingveF3TPDUEPsRpLtxhF8TZXB9ME83LJQJ7J",
+          "uiAmount": 18002541.152104,
+          "pct_of_supply": 1.8003,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "3UeRVgrxy99uRkeucTVGzf6iG6kwyrBnoGNRcN7ib32A",
+          "owner": "C9s48LAtVkaBq7JYFK1HCshHFMpic9jws8jSdaYepdHQ",
+          "uiAmount": 17955484.07209,
+          "pct_of_supply": 1.7955,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "7yNzpCpfs6LNLfAw54iFNAieLapJTayVNYrexXZDgQ95",
+          "owner": "58DKz1ogYsKFRH5ReKbMPDTTFqA46VRVgnZgvxijYwUi",
+          "uiAmount": 17310608.280895,
+          "pct_of_supply": 1.7311,
+          "excluded": false,
+          "exclusion_reason": null
+        }
+      ],
+      "signal_score": 46.56,
+      "signal_breakdown": {
+        "volume_surge_pts": 2.94,
+        "buy_sell_pressure_pts": 23.62,
+        "price_momentum_pts": 20.0,
+        "volume_detail": {
+          "volume_m5": 4928.79,
+          "volume_h1": 234782.48,
+          "surge_ratio_5m_runrate_vs_1h": 0.252
+        },
+        "buy_sell_detail": {
+          "basis": "m5",
+          "buys": 99,
+          "sells": 62,
+          "buy_ratio": 0.615
+        },
+        "momentum_detail": {
+          "m5_pct": -5.16,
+          "h1_pct": 143.0,
+          "h24_pct": 143.0,
+          "m5_pts": 0.0,
+          "h1_pts": 12.0,
+          "h24_pts": 8.0
+        }
+      },
+      "checks": [
+        {
+          "gate": "RISK_LIQUIDITY",
+          "passed": true,
+          "reason": "RISK: liquidity $17,153.90 = 857.70x buy size $20.00 (>= 10x)",
+          "numbers": {
+            "liquidity_usd": 17153.9,
+            "buy_size_usd": 20.0,
+            "threshold_usd": 200.0,
+            "liquidity_multiple": 857.7
+          }
+        },
+        {
+          "gate": "RUG_AUTHORITY",
+          "passed": true,
+          "reason": "RUG: mint_authority=null, freeze_authority=null, no dangerous Token-2022 extensions",
+          "numbers": {
+            "mint_authority": null,
+            "freeze_authority": null,
+            "token2022_risks": []
+          }
+        },
+        {
+          "gate": "WHALE_TOP10",
+          "passed": true,
+          "reason": "WHALE: top-10 holders ex-LP 21.57% <= 22% (raw incl. LP/pool 33.75%) [source: rugcheck_topHolders_fallback]",
+          "numbers": {
+            "top10_pct_ex_lp": 21.57,
+            "top10_pct_raw": 33.75,
+            "holder_source": "rugcheck_topHolders_fallback",
+            "max_top10_pct": 22.0
+          }
+        }
+      ],
+      "gates_passed": true,
+      "verdict": "PASSED_NO_ENTRY",
+      "verdict_reasons": [
+        "SIGNAL score 46.6 < threshold 55.0"
+      ],
+      "veto_reasons": [],
+      "entry": null
+    },
+    {
+      "mint": "7GwzRcHTVr7EciqNscynNWxxqcdzKEyD87shNpDrpump",
+      "symbol": "IDYL",
+      "name": "IDYL Network",
+      "sources": [
+        "dexscreener"
+      ],
+      "created_at": "2026-12-26T20:26:58Z",
+      "pool_addresses": [
+        "DJwGd1L5SMZHBJ5SvJoVk3LhQhJnTRHVRc9FaiZF2LiN"
+      ],
+      "price_usd": 6.232e-05,
+      "liquidity_usd": 15670.62,
+      "liquidity_by_source": {
+        "dexscreener": 15670.62
+      },
+      "liquidity_multiple_x_buy_size": 783.531,
+      "buy_size_usd": 20.0,
+      "volume_m5": 567.09,
+      "volume_h1": 8816.64,
+      "volume_h24": 233260.35,
+      "buys_m5": 9,
+      "sells_m5": 8,
+      "price_change_m5": 2.45,
+      "price_change_h1": 24.9,
+      "price_change_h24": 146.0,
+      "authorities_ok": true,
+      "authorities_endpoint": "api.mainnet-beta.solana.com",
+      "mint_authority": null,
+      "freeze_authority": null,
+      "token_program": "spl-token-2022",
+      "token2022_risks": [],
+      "supply_ui": 983154269.4192,
+      "supply_source": "api.mainnet-beta.solana.com",
+      "holders_checked": true,
+      "top10_pct_ex_lp": 20.843,
+      "top10_pct_raw": 32.6628,
+      "holder_source": "rugcheck_topHolders_fallback",
+      "holder_notes": "RPC getTokenLargestAccounts rate-limited; RugCheck indexed topHolders used and labeled",
+      "holders_sample": [
+        {
+          "address": "DGZ3mGnMZt8kFq4tLybxCJhpv14QSstFQ453ujyCyrCg",
+          "owner": "DJwGd1L5SMZHBJ5SvJoVk3LhQhJnTRHVRc9FaiZF2LiN",
+          "uiAmount": 134706249.706937,
+          "pct_of_supply": 13.7014,
+          "excluded": true,
+          "exclusion_reason": "pool_or_known_account"
+        },
+        {
+          "address": "2PiK88daB85GaLCTok83jfYygGgxMS68qg6yMEZibXAJ",
+          "owner": "BPL1EMGfnCDx7e6rCn9vy5UTXSMDiZ1yBKdQ5QeXrMYj",
+          "uiAmount": 23303351.988718,
+          "pct_of_supply": 2.3703,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "FaEjT6BLWMXjP7D8DuuRciUCgWxE4rNMyuczAaB7n144",
+          "owner": "FDcTDBtLNhA3JVZHJVkqyhd6sat9jgKoV1nrm8F52yLL",
+          "uiAmount": 22826061.114381,
+          "pct_of_supply": 2.3217,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "BEh6BTevz7DSK99ue2vLcgkFhBhGuffQh5ww73oQ2ZVy",
+          "owner": "F1hdAevkPiCrNWbknQv5b6GuKuUaSNbUs1Zo3LJzkRdU",
+          "uiAmount": 21790711.245845,
+          "pct_of_supply": 2.2164,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "VhrUrpSpCS5955x1mtBN2E2cvEpsqnLevKt7fAortgG",
+          "owner": "3HVxgv78DDjV2aiCHbGt3acdWQBdYuCiaHSUR1fKZQ8c",
+          "uiAmount": 21138154.177657,
+          "pct_of_supply": 2.15,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "BuMHf8H4HHiWYsAiF4iU361qe8EbFQ6HUFeePc7yc4Gh",
+          "owner": "J1WZNNJXRgEuuvsmZcSDJCZSNT52vLeCg1mNsYzbSrsT",
+          "uiAmount": 20582806.760638,
+          "pct_of_supply": 2.0935,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "DcWKP9iFWrv39CA78iZTH3ZcVf1tBsvZwSkMUR5szsEm",
+          "owner": "5Rbpyp1kjDBmEPj8G7hc7Shh3WQWsmjVj2rrAzfpjceA",
+          "uiAmount": 20577289.66882,
+          "pct_of_supply": 2.093,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "2MwiNpkeUmuT9GMU9cZ7KugAmtfWnfrETjhh5ZSebjnm",
+          "owner": "CzLDYJEFGVa5QKHdLSJZkhzMXfDsaWRugSZ5GChnDFFr",
+          "uiAmount": 18903465.332262,
+          "pct_of_supply": 1.9227,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "7t8h7NqWRLwtdYhcrV8aq1o1TpQffFrrnwxRsuGPNSaV",
+          "owner": "BoTeYG94ZXR57MusLXikPcxASpuem4ViQPHkuaMGwAxz",
+          "uiAmount": 18653973.193075,
+          "pct_of_supply": 1.8974,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "EKppo5zUzxJrahPM34mBXYWLWxDEANdrggjQKnWUtj46",
+          "owner": "65iYo75uK5pK6pJqNZuXBehDHVNkvmHtMvPjm3Te7Fkk",
+          "uiAmount": 18643459.723069,
+          "pct_of_supply": 1.8963,
+          "excluded": false,
+          "exclusion_reason": null
+        }
+      ],
+      "signal_score": 52.89,
+      "signal_breakdown": {
+        "volume_surge_pts": 9.0,
+        "buy_sell_pressure_pts": 17.21,
+        "price_momentum_pts": 26.68,
+        "volume_detail": {
+          "volume_m5": 567.09,
+          "volume_h1": 8816.64,
+          "surge_ratio_5m_runrate_vs_1h": 0.772
+        },
+        "buy_sell_detail": {
+          "basis": "m5",
+          "buys": 9,
+          "sells": 8,
+          "buy_ratio": 0.529
+        },
+        "momentum_detail": {
+          "m5_pct": 2.45,
+          "h1_pct": 24.9,
+          "h24_pct": 146.0,
+          "m5_pts": 6.67,
+          "h1_pts": 12.0,
+          "h24_pts": 8.0
+        }
+      },
+      "checks": [
+        {
+          "gate": "RISK_LIQUIDITY",
+          "passed": true,
+          "reason": "RISK: liquidity $15,670.62 = 783.53x buy size $20.00 (>= 10x)",
+          "numbers": {
+            "liquidity_usd": 15670.62,
+            "buy_size_usd": 20.0,
+            "threshold_usd": 200.0,
+            "liquidity_multiple": 783.53
+          }
+        },
+        {
+          "gate": "RUG_AUTHORITY",
+          "passed": true,
+          "reason": "RUG: mint_authority=null, freeze_authority=null, no dangerous Token-2022 extensions",
+          "numbers": {
+            "mint_authority": null,
+            "freeze_authority": null,
+            "token2022_risks": []
+          }
+        },
+        {
+          "gate": "WHALE_TOP10",
+          "passed": true,
+          "reason": "WHALE: top-10 holders ex-LP 20.84% <= 22% (raw incl. LP/pool 32.66%) [source: rugcheck_topHolders_fallback]",
+          "numbers": {
+            "top10_pct_ex_lp": 20.84,
+            "top10_pct_raw": 32.66,
+            "holder_source": "rugcheck_topHolders_fallback",
+            "max_top10_pct": 22.0
+          }
+        }
+      ],
+      "gates_passed": true,
+      "verdict": "PASSED_NO_ENTRY",
+      "verdict_reasons": [
+        "SIGNAL score 52.9 < threshold 55.0"
+      ],
+      "veto_reasons": [],
+      "entry": null
+    },
+    {
+      "mint": "89WGZBvXp3tkGsqcjccQTd4a4ptxgoSqPpLLJM5bpump",
+      "symbol": "Hako",
+      "name": "Hako",
+      "sources": [
+        "dexscreener"
+      ],
+      "created_at": "2026-12-26T22:14:16Z",
+      "pool_addresses": [
+        "BwCQYMo2PXzTuhtPopwEJeQUrwxc7BFyaCAsVALuysGq"
+      ],
+      "price_usd": 4.7e-05,
+      "liquidity_usd": 14168.96,
+      "liquidity_by_source": {
+        "dexscreener": 14168.96
+      },
+      "liquidity_multiple_x_buy_size": 708.448,
+      "buy_size_usd": 20.0,
+      "volume_m5": 20427.46,
+      "volume_h1": 237212.81,
+      "volume_h24": 237212.81,
+      "buys_m5": 408,
+      "sells_m5": 294,
+      "price_change_m5": -21.9,
+      "price_change_h1": 86.78,
+      "price_change_h24": 86.78,
+      "authorities_ok": true,
+      "authorities_endpoint": "api.mainnet-beta.solana.com",
+      "mint_authority": null,
+      "freeze_authority": null,
+      "token_program": "spl-token-2022",
+      "token2022_risks": [],
+      "supply_ui": 960514044.6155,
+      "supply_source": "api.mainnet-beta.solana.com",
+      "holders_checked": true,
+      "top10_pct_ex_lp": 6.2092,
+      "top10_pct_raw": 21.5986,
+      "holder_source": "rugcheck_topHolders_fallback",
+      "holder_notes": "RPC getTokenLargestAccounts rate-limited; RugCheck indexed topHolders used and labeled",
+      "holders_sample": [
+        {
+          "address": "3jUG5a9kKgjmnu2NhRVxcXbdhcsVpuJ1Ve2k4UTgyvkN",
+          "owner": "BwCQYMo2PXzTuhtPopwEJeQUrwxc7BFyaCAsVALuysGq",
+          "uiAmount": 153381852.337159,
+          "pct_of_supply": 15.9687,
+          "excluded": true,
+          "exclusion_reason": "pool_or_known_account"
+        },
+        {
+          "address": "E4QkZoPhrbU9A2PZMWt7MUSKyjoGAhH1bfHKwyVhrEiv",
+          "owner": "F5zATFJUDUamen7EhVakEbEe2VeP8Ka2rUCb8rmM6cyx",
+          "uiAmount": 6620015.642524,
+          "pct_of_supply": 0.6892,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "542muMJkyhMNLwdwHzG6aRXmgRmXyRfTPdTYqHvVPkX3",
+          "owner": "C4CMKj8HgGAjEnf1rwhxHFJLHjbgKxas1ZABnP2Wdc3p",
+          "uiAmount": 6284250.251304,
+          "pct_of_supply": 0.6543,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "Dq7B7Y6rZCxmqfsQXyztKtJH8veheudWyKwxadEqPrib",
+          "owner": "F1o9DsyhtKtp5BmTpfWT3FsrceUU6YXxx3cvH1k9pAGn",
+          "uiAmount": 6178684.201452,
+          "pct_of_supply": 0.6433,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "98NjSWDr5cZ9eSNXL51jxGm6DJhemZsZC6tcsZXy22EN",
+          "owner": "FH2V5sq9ojE62Nq6jeYttxZAvo5BawQJ16ioEWLMY2J",
+          "uiAmount": 6116047.353414,
+          "pct_of_supply": 0.6367,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "7DHTAKif69c6eoaNUYGmCKA6hzAtqYDYCqsqnAGV5gt3",
+          "owner": "CeaXmNTQMzR5kRNw5yWMLSHQhzF6qt4QC5pfC9N8eYGM",
+          "uiAmount": 6087083.593996,
+          "pct_of_supply": 0.6337,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "AY2mHyaGFmBwcNJRVFfZ3THe2SZNJXJp7TrqCZTHNiNC",
+          "owner": "517mvJxkysnwk1o73wUYogdsnoWgeHiy8gcesD7QsQp",
+          "uiAmount": 5794236.794469,
+          "pct_of_supply": 0.6032,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "Ami3jbNcf7ymfjkEVMuLv4FSa4whVyE6hdhKy1uT8BoZ",
+          "owner": "GdR4BhLMUitMcySffopJj7gCVxfawkTVA3X6zwd6sQH3",
+          "uiAmount": 5753854.715309,
+          "pct_of_supply": 0.599,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "ET5PQqGchmCXyA9pGbE1NyNZgtyeTxc83PhwG2yoA6af",
+          "owner": "47JeQU1tFELa1ZuqAFvEVXUn2dmXBi6Uzgyq3LRPVPVq",
+          "uiAmount": 5648358.532149,
+          "pct_of_supply": 0.5881,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "3Pa4zrJHd8akfjEYiHzKHTCJDXkKVvGSM4WaL6RPnMvp",
+          "owner": "Dbads1Fzjv6ynPAwwL5DJ6KHsccjyybhjYLY3k44BoCB",
+          "uiAmount": 5592847.929399,
+          "pct_of_supply": 0.5823,
+          "excluded": false,
+          "exclusion_reason": null
+        }
+      ],
+      "signal_score": 53.15,
+      "signal_breakdown": {
+        "volume_surge_pts": 12.06,
+        "buy_sell_pressure_pts": 21.09,
+        "price_momentum_pts": 20.0,
+        "volume_detail": {
+          "volume_m5": 20427.46,
+          "volume_h1": 237212.81,
+          "surge_ratio_5m_runrate_vs_1h": 1.033
+        },
+        "buy_sell_detail": {
+          "basis": "m5",
+          "buys": 408,
+          "sells": 294,
+          "buy_ratio": 0.581
+        },
+        "momentum_detail": {
+          "m5_pct": -21.9,
+          "h1_pct": 86.78,
+          "h24_pct": 86.78,
+          "m5_pts": 0.0,
+          "h1_pts": 12.0,
+          "h24_pts": 8.0
+        }
+      },
+      "checks": [
+        {
+          "gate": "RISK_LIQUIDITY",
+          "passed": true,
+          "reason": "RISK: liquidity $14,168.96 = 708.45x buy size $20.00 (>= 10x)",
+          "numbers": {
+            "liquidity_usd": 14168.96,
+            "buy_size_usd": 20.0,
+            "threshold_usd": 200.0,
+            "liquidity_multiple": 708.45
+          }
+        },
+        {
+          "gate": "RUG_AUTHORITY",
+          "passed": true,
+          "reason": "RUG: mint_authority=null, freeze_authority=null, no dangerous Token-2022 extensions",
+          "numbers": {
+            "mint_authority": null,
+            "freeze_authority": null,
+            "token2022_risks": []
+          }
+        },
+        {
+          "gate": "WHALE_TOP10",
+          "passed": true,
+          "reason": "WHALE: top-10 holders ex-LP 6.21% <= 22% (raw incl. LP/pool 21.60%) [source: rugcheck_topHolders_fallback]",
+          "numbers": {
+            "top10_pct_ex_lp": 6.21,
+            "top10_pct_raw": 21.6,
+            "holder_source": "rugcheck_topHolders_fallback",
+            "max_top10_pct": 22.0
+          }
+        }
+      ],
+      "gates_passed": true,
+      "verdict": "PASSED_NO_ENTRY",
+      "verdict_reasons": [
+        "SIGNAL score 53.1 < threshold 55.0"
+      ],
+      "veto_reasons": [],
+      "entry": null
+    },
+    {
+      "mint": "HN9KB5LaVKimhMMHXh3wdZ2fyuCkmLnNnHggXGZBGyna",
+      "symbol": "CLAUDE",
+      "name": "CLAUDE / SOL",
+      "sources": [
+        "geckoterminal"
+      ],
+      "created_at": "2026-12-26T22:57:43Z",
+      "pool_addresses": [
+        "CqgCR9aqcMQdHVTGH24LS6A2AFaHSDRejcFwSv7kn17D"
+      ],
+      "price_usd": 4.0757423988170314e-05,
+      "liquidity_usd": 13050.7763,
+      "liquidity_by_source": {
+        "geckoterminal": 13050.7763
+      },
+      "liquidity_multiple_x_buy_size": 652.539,
+      "buy_size_usd": 20.0,
+      "volume_m5": 15258.157733152,
+      "volume_h1": 15258.157733152,
+      "volume_h24": 15258.157733152,
+      "buys_m5": 92,
+      "sells_m5": 27,
+      "price_change_m5": 27.498,
+      "price_change_h1": 27.498,
+      "price_change_h24": 27.498,
+      "authorities_ok": true,
+      "authorities_endpoint": "api.mainnet-beta.solana.com",
+      "mint_authority": null,
+      "freeze_authority": null,
+      "token_program": "spl-token-2022",
+      "token2022_risks": [],
+      "supply_ui": 1000000000.0,
+      "supply_source": "api.mainnet-beta.solana.com",
+      "holders_checked": true,
+      "top10_pct_ex_lp": 83.6005,
+      "top10_pct_raw": 99.4908,
+      "holder_source": "rugcheck_topHolders_fallback",
+      "holder_notes": "RPC getTokenLargestAccounts rate-limited; RugCheck indexed topHolders used and labeled",
+      "holders_sample": [
+        {
+          "address": "3ieaaeBTbjkFk3VBsompmGripmVJ4S8yHfLjmNRFu2d4",
+          "owner": "FhVo3mqL8PW5pH5U2CN4XE33DokiyZnUwuGpH2hmHLuM",
+          "uiAmount": 800947998.74206,
+          "pct_of_supply": 80.0948,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "75Qa3Z5QCFVZYYgGPVhZPYf5z95ZWjVW4swrFDfZYgC1",
+          "owner": "CqgCR9aqcMQdHVTGH24LS6A2AFaHSDRejcFwSv7kn17D",
+          "uiAmount": 159187686.010682,
+          "pct_of_supply": 15.9188,
+          "excluded": true,
+          "exclusion_reason": "pool_or_known_account"
+        },
+        {
+          "address": "GkvBRXBi3hLERtRKr36j2oLrjj34gkBkJG4hXLvoEUx",
+          "owner": "2S7WtHYPdG6ygxKdgvgBuafgcHcuQ6ghAr3YdYcTwvSk",
+          "uiAmount": 32159499.473196,
+          "pct_of_supply": 3.2159,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "7RHPhLxgW3kGVQneEB3tAb4Tf2sbiCBWR7dPZ7hzxYxc",
+          "owner": "HVPttAt5SCvrqzrRKYwnyRFffURxJKgwTFYYy1rMENCc",
+          "uiAmount": 467068.792868,
+          "pct_of_supply": 0.0467,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "AEMkWcTzoaU4rQ11bMJrJ5sePRwuZzoVik3mnpnQ2Pkq",
+          "owner": "DZwVf5rKvTYS8tE18mxZn2ZDb1zxezvQCNnF1pLezTao",
+          "uiAmount": 416868.57866,
+          "pct_of_supply": 0.0417,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "HqvGHYvnJVEFqXaFbLQFUyxDak1azX1DXBDhftmK1cGq",
+          "owner": "8xuTMRpBN2idUjxdvXe4L6Lrr42hL1686uv3yvBzg9Ea",
+          "uiAmount": 401099.435753,
+          "pct_of_supply": 0.0401,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "65xY5cu1Lg5CuZDRW2HvW5PxQiKUYWiaNT4ZehtsRZCz",
+          "owner": "5tBEbi6eXx9TprW9JPG7ChwuxXkr2K7Ezi8swv8V6eHZ",
+          "uiAmount": 391879.643945,
+          "pct_of_supply": 0.0392,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "J6Ezg4WrLGKdXWpY4zFdkDUJrRZ43wWFC3xqmJRNnRJa",
+          "owner": "84bU5UY66gBdpDpuB3A31DKbVyaW21MV93Y1cANAqKVg",
+          "uiAmount": 339915.038109,
+          "pct_of_supply": 0.034,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "3EMHZhMYx1FNSS29DmX5sVBNJKDGrPD3wQ2TBf2eYW1z",
+          "owner": "EYKkR4UfNy65GuYDudh1rhnoXmrneqmZwRvmS5TFRkrJ",
+          "uiAmount": 306763.198459,
+          "pct_of_supply": 0.0307,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "5gbjiAioqDQRaSkZXEqktEmXtPjw1voGvYsdUhveWHWA",
+          "owner": "4ecF652HSvM1rYL6qwTz2rsN5e6EJMbQqK6FWJfi8eiA",
+          "uiAmount": 289689.019101,
+          "pct_of_supply": 0.029,
+          "excluded": false,
+          "exclusion_reason": null
+        }
+      ],
+      "signal_score": 98.8,
+      "signal_breakdown": {
+        "volume_surge_pts": 35.0,
+        "buy_sell_pressure_pts": 30.0,
+        "price_momentum_pts": 33.8,
+        "volume_detail": {
+          "volume_m5": 15258.16,
+          "volume_h1": 15258.16,
+          "surge_ratio_5m_runrate_vs_1h": 12.0
+        },
+        "buy_sell_detail": {
+          "basis": "m5",
+          "buys": 92,
+          "sells": 27,
+          "buy_ratio": 0.773
+        },
+        "momentum_detail": {
+          "m5_pct": 27.5,
+          "h1_pct": 27.5,
+          "h24_pct": 27.5,
+          "m5_pts": 15.0,
+          "h1_pts": 12.0,
+          "h24_pts": 6.8
+        }
+      },
+      "checks": [
+        {
+          "gate": "RISK_LIQUIDITY",
+          "passed": true,
+          "reason": "RISK: liquidity $13,050.78 = 652.54x buy size $20.00 (>= 10x)",
+          "numbers": {
+            "liquidity_usd": 13050.78,
+            "buy_size_usd": 20.0,
+            "threshold_usd": 200.0,
+            "liquidity_multiple": 652.54
+          }
+        },
+        {
+          "gate": "RUG_AUTHORITY",
+          "passed": true,
+          "reason": "RUG: mint_authority=null, freeze_authority=null, no dangerous Token-2022 extensions",
+          "numbers": {
+            "mint_authority": null,
+            "freeze_authority": null,
+            "token2022_risks": []
+          }
+        },
+        {
+          "gate": "WHALE_TOP10",
+          "passed": false,
+          "reason": "WHALE: top-10 holders ex-LP 83.60% > 22% (raw incl. LP/pool 99.49%) [source: rugcheck_topHolders_fallback]",
+          "numbers": {
+            "top10_pct_ex_lp": 83.6,
+            "top10_pct_raw": 99.49,
+            "holder_source": "rugcheck_topHolders_fallback",
+            "max_top10_pct": 22.0
+          }
+        }
+      ],
+      "gates_passed": false,
+      "verdict": "VETOED",
+      "verdict_reasons": [
+        "WHALE: top-10 holders ex-LP 83.60% > 22% (raw incl. LP/pool 99.49%) [source: rugcheck_topHolders_fallback]"
+      ],
+      "veto_reasons": [
+        "WHALE: top-10 holders ex-LP 83.60% > 22% (raw incl. LP/pool 99.49%) [source: rugcheck_topHolders_fallback]"
+      ],
+      "entry": null
+    },
+    {
+      "mint": "5tConchMtiR35zP76Vbz1uv8xoG5APhwchX36Cj8base",
+      "symbol": "reBase",
+      "name": "reBase",
+      "sources": [
+        "dexscreener"
+      ],
+      "created_at": "2026-12-22T21:35:14Z",
+      "pool_addresses": [
+        "4QSLGZqeMd6jPRFnEE6nwcorfkiD7sRPkU1T91BrtbKF"
+      ],
+      "price_usd": 1.77,
+      "liquidity_usd": 10491.76,
+      "liquidity_by_source": {
+        "dexscreener": 10491.76
+      },
+      "liquidity_multiple_x_buy_size": 524.588,
+      "buy_size_usd": 20.0,
+      "volume_m5": 26.74,
+      "volume_h1": 8273.69,
+      "volume_h24": 70254.79,
+      "buys_m5": 1,
+      "sells_m5": 3,
+      "price_change_m5": -0.44,
+      "price_change_h1": 17.36,
+      "price_change_h24": 379.0,
+      "authorities_ok": true,
+      "authorities_endpoint": "api.mainnet-beta.solana.com",
+      "mint_authority": "C4jVR8mWY2Fqvz59V9Qik4kDw8ziZwibW6ruqiN7T9d6",
+      "freeze_authority": null,
+      "token_program": "spl-token",
+      "token2022_risks": [],
+      "supply_ui": 81101.7653,
+      "supply_source": "api.mainnet-beta.solana.com",
+      "holders_checked": false,
+      "top10_pct_ex_lp": null,
+      "top10_pct_raw": null,
+      "holder_source": null,
+      "holder_notes": null,
+      "holders_sample": [],
+      "signal_score": 21.53,
+      "signal_breakdown": {
+        "volume_surge_pts": 0.45,
+        "buy_sell_pressure_pts": 0.0,
+        "price_momentum_pts": 21.07,
+        "volume_detail": {
+          "volume_m5": 26.74,
+          "volume_h1": 8273.69,
+          "surge_ratio_5m_runrate_vs_1h": 0.039
+        },
+        "buy_sell_detail": {
+          "basis": "m5",
+          "buys": 1,
+          "sells": 3,
+          "buy_ratio": 0.25
+        },
+        "momentum_detail": {
+          "m5_pct": -0.44,
+          "h1_pct": 17.36,
+          "h24_pct": 379.0,
+          "m5_pts": 2.34,
+          "h1_pts": 10.73,
+          "h24_pts": 8.0
+        }
+      },
+      "checks": [
+        {
+          "gate": "RISK_LIQUIDITY",
+          "passed": true,
+          "reason": "RISK: liquidity $10,491.76 = 524.59x buy size $20.00 (>= 10x)",
+          "numbers": {
+            "liquidity_usd": 10491.76,
+            "buy_size_usd": 20.0,
+            "threshold_usd": 200.0,
+            "liquidity_multiple": 524.59
+          }
+        },
+        {
+          "gate": "RUG_AUTHORITY",
+          "passed": false,
+          "reason": "RUG: mint_authority active (C4jVR8mWY2Fqvz59V9Qik4kDw8ziZwibW6ruqiN7T9d6)",
+          "numbers": {
+            "mint_authority": "C4jVR8mWY2Fqvz59V9Qik4kDw8ziZwibW6ruqiN7T9d6",
+            "freeze_authority": null,
+            "token2022_risks": []
+          }
+        }
+      ],
+      "gates_passed": false,
+      "verdict": "VETOED",
+      "verdict_reasons": [
+        "RUG: mint_authority active (C4jVR8mWY2Fqvz59V9Qik4kDw8ziZwibW6ruqiN7T9d6)"
+      ],
+      "veto_reasons": [
+        "RUG: mint_authority active (C4jVR8mWY2Fqvz59V9Qik4kDw8ziZwibW6ruqiN7T9d6)"
+      ],
+      "entry": null
+    },
+    {
+      "mint": "GgvdFjV7mHLn6idmPpYduc4S3R4gDn36rjqZMfBuXXX",
+      "symbol": "X",
+      "name": "X Coin",
+      "sources": [
+        "dexscreener"
+      ],
+      "created_at": "2026-12-26T21:50:32Z",
+      "pool_addresses": [
+        "7rBQRFcDk6V7NzdkgokBahKqnjDQwWqUbnh4SdF3wi8R"
+      ],
+      "price_usd": 2.516e-05,
+      "liquidity_usd": 9860.84,
+      "liquidity_by_source": {
+        "dexscreener": 9860.84
+      },
+      "liquidity_multiple_x_buy_size": 493.042,
+      "buy_size_usd": 20.0,
+      "volume_m5": 3396.31,
+      "volume_h1": 205084.81,
+      "volume_h24": 444308.8,
+      "buys_m5": 54,
+      "sells_m5": 49,
+      "price_change_m5": 10.96,
+      "price_change_h1": -59.92,
+      "price_change_h24": -0.24,
+      "authorities_ok": true,
+      "authorities_endpoint": "api.mainnet-beta.solana.com",
+      "mint_authority": null,
+      "freeze_authority": null,
+      "token_program": "spl-token-2022",
+      "token2022_risks": [],
+      "supply_ui": 875674582.0557,
+      "supply_source": "api.mainnet-beta.solana.com",
+      "holders_checked": true,
+      "top10_pct_ex_lp": 34.3114,
+      "top10_pct_raw": 55.5205,
+      "holder_source": "rugcheck_topHolders_fallback",
+      "holder_notes": "RPC getTokenLargestAccounts rate-limited; RugCheck indexed topHolders used and labeled",
+      "holders_sample": [
+        {
+          "address": "Qb7hMVp4ferEzvF4eauWr2CjM8yGhxJnobrpncJWLk5",
+          "owner": "7rBQRFcDk6V7NzdkgokBahKqnjDQwWqUbnh4SdF3wi8R",
+          "uiAmount": 207830344.699363,
+          "pct_of_supply": 23.7337,
+          "excluded": true,
+          "exclusion_reason": "pool_or_known_account"
+        },
+        {
+          "address": "5ktf55eXGFt9fnCvntYaU82eH7bPYFokqFe2NPEDa4Mi",
+          "owner": "5DvXH4cL9iwhPN2vTDF4gDyaFu6P282cDiqzDwMoJvw1",
+          "uiAmount": 49877222.014399,
+          "pct_of_supply": 5.6959,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "6VrmsxbCZgZjU2VEH9EMcwAp66HLhXSwsmwjLFJpuaMe",
+          "owner": "9qEQecLKcSD2NBNdXQse5QHeARszNSDuCdRtY3pcFCWg",
+          "uiAmount": 36946387.02771,
+          "pct_of_supply": 4.2192,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "3vjzhYE13D3kqaiiPwc2xqWn6Yq5v2tXn4K28NPEmMy2",
+          "owner": "7sX1YoQBVnLELZ32hiy6E8FYZZdL9FLFj9XkfNPqnp9d",
+          "uiAmount": 32389381.803183,
+          "pct_of_supply": 3.6988,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "2EyB9ciZN32B9Pc3tWgcQStkxRzd6JajtStebXvyqi8R",
+          "owner": "Fgn7FjXn77RRTG94Hayeja6xxRuKB8zkzcVmFU3Tqo23",
+          "uiAmount": 31693676.122839,
+          "pct_of_supply": 3.6193,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "5ThSNHjKrJ24txUoq7Gr8sKUWWnGmQ9w9kcaakyKEaja",
+          "owner": "FRaAg2XgE4Ty59mSLXNbnMQUE68NXp9GKgZbq1WmHXJf",
+          "uiAmount": 28941438.154131,
+          "pct_of_supply": 3.305,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "B2GHgekoMfjHcQkrrd2NejMYEW8LQnDFqkaCgaZbgMYj",
+          "owner": "2sxtsEr6WfktLD2fDF7MDvxEj5jk1GL2RjTNK3u3BwUU",
+          "uiAmount": 26228668.487951,
+          "pct_of_supply": 2.9953,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "CrTEUA3b4JkYMKkVEfYNrfk4ApoPUqfY5zd8oGUvH81R",
+          "owner": "JAMiGsEJYL72eBrRxa3xdPMkMVWQLQQAnwG9mXnheNE",
+          "uiAmount": 25437888.47854,
+          "pct_of_supply": 2.9049,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "C7ttXWeqdSnDgdHnNCmCs6xzoTP7puBuCqXrkiTnGXTr",
+          "owner": "AfENtt3nevWbkv1TdMwvwSiJ9rEZys5CSor76kictnQo",
+          "uiAmount": 23572892.660477,
+          "pct_of_supply": 2.692,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "3wdbB2pWBbKz4ezHH1R8mVaiPmxqF7cb4wcfSuoELx2t",
+          "owner": "5h5tqTi3wWe8eSqRyCaecxcALEbfXo2eYwupdq8PREVn",
+          "uiAmount": 23260681.47566,
+          "pct_of_supply": 2.6563,
+          "excluded": false,
+          "exclusion_reason": null
+        }
+      ],
+      "signal_score": 36.5,
+      "signal_breakdown": {
+        "volume_surge_pts": 2.32,
+        "buy_sell_pressure_pts": 16.82,
+        "price_momentum_pts": 17.36,
+        "volume_detail": {
+          "volume_m5": 3396.31,
+          "volume_h1": 205084.81,
+          "surge_ratio_5m_runrate_vs_1h": 0.199
+        },
+        "buy_sell_detail": {
+          "basis": "m5",
+          "buys": 54,
+          "sells": 49,
+          "buy_ratio": 0.524
+        },
+        "momentum_detail": {
+          "m5_pct": 10.96,
+          "h1_pct": -59.92,
+          "h24_pct": -0.24,
+          "m5_pts": 15.0,
+          "h1_pts": 0.0,
+          "h24_pts": 2.36
+        }
+      },
+      "checks": [
+        {
+          "gate": "RISK_LIQUIDITY",
+          "passed": true,
+          "reason": "RISK: liquidity $9,860.84 = 493.04x buy size $20.00 (>= 10x)",
+          "numbers": {
+            "liquidity_usd": 9860.84,
+            "buy_size_usd": 20.0,
+            "threshold_usd": 200.0,
+            "liquidity_multiple": 493.04
+          }
+        },
+        {
+          "gate": "RUG_AUTHORITY",
+          "passed": true,
+          "reason": "RUG: mint_authority=null, freeze_authority=null, no dangerous Token-2022 extensions",
+          "numbers": {
+            "mint_authority": null,
+            "freeze_authority": null,
+            "token2022_risks": []
+          }
+        },
+        {
+          "gate": "WHALE_TOP10",
+          "passed": false,
+          "reason": "WHALE: top-10 holders ex-LP 34.31% > 22% (raw incl. LP/pool 55.52%) [source: rugcheck_topHolders_fallback]",
+          "numbers": {
+            "top10_pct_ex_lp": 34.31,
+            "top10_pct_raw": 55.52,
+            "holder_source": "rugcheck_topHolders_fallback",
+            "max_top10_pct": 22.0
+          }
+        }
+      ],
+      "gates_passed": false,
+      "verdict": "VETOED",
+      "verdict_reasons": [
+        "WHALE: top-10 holders ex-LP 34.31% > 22% (raw incl. LP/pool 55.52%) [source: rugcheck_topHolders_fallback]"
+      ],
+      "veto_reasons": [
+        "WHALE: top-10 holders ex-LP 34.31% > 22% (raw incl. LP/pool 55.52%) [source: rugcheck_topHolders_fallback]"
+      ],
+      "entry": null
+    },
+    {
+      "mint": "Dq6yzGfuSub6K3adMhRB375AzFgyRZo31U95b3uiPtJ3",
+      "symbol": "Nemotron",
+      "name": "Nemotron",
+      "sources": [
+        "dexscreener"
+      ],
+      "created_at": "2026-12-26T21:24:51Z",
+      "pool_addresses": [
+        "36Pp4S4n3Q5YvLXLaMEPe473qqcJj26gcuxHfZDsQo5M"
+      ],
+      "price_usd": 1.392e-05,
+      "liquidity_usd": 8609.21,
+      "liquidity_by_source": {
+        "dexscreener": 8609.21
+      },
+      "liquidity_multiple_x_buy_size": 430.46,
+      "buy_size_usd": 20.0,
+      "volume_m5": 1516.64,
+      "volume_h1": 22916.37,
+      "volume_h24": 112751.59,
+      "buys_m5": 14,
+      "sells_m5": 21,
+      "price_change_m5": -19.97,
+      "price_change_h1": -58.03,
+      "price_change_h24": -69.27,
+      "authorities_ok": true,
+      "authorities_endpoint": "api.mainnet-beta.solana.com",
+      "mint_authority": null,
+      "freeze_authority": null,
+      "token_program": "spl-token-2022",
+      "token2022_risks": [],
+      "supply_ui": 964739165.276,
+      "supply_source": "api.mainnet-beta.solana.com",
+      "holders_checked": true,
+      "top10_pct_ex_lp": 28.1822,
+      "top10_pct_raw": 61.1284,
+      "holder_source": "rugcheck_topHolders_fallback",
+      "holder_notes": "RPC getTokenLargestAccounts rate-limited; RugCheck indexed topHolders used and labeled",
+      "holders_sample": [
+        {
+          "address": "ANPcSLNahXD254rtaj6x95h3XSRqKeEWMAA1vtfvzJWi",
+          "owner": "36Pp4S4n3Q5YvLXLaMEPe473qqcJj26gcuxHfZDsQo5M",
+          "uiAmount": 334740769.791235,
+          "pct_of_supply": 34.6975,
+          "excluded": true,
+          "exclusion_reason": "pool_or_known_account"
+        },
+        {
+          "address": "6v3mrFDgAjmEfKpjYc3ZoCKquWFC3RV81Dr2jEpy1Wwk",
+          "owner": "GL48QPE3He1soYbQav8JcgjxJaYoUe7Bsgt8PFmcNFgM",
+          "uiAmount": 58700231.933718,
+          "pct_of_supply": 6.0846,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "CjQKDLVu98wm3zpsJwGCVfw7AbTqNHgy79ziNFxGbT1x",
+          "owner": "3XJfpHrMHs3nRk42Q7q3TftMMdUEbxZPbq9xZZFs1Kfi",
+          "uiAmount": 37530031.876028,
+          "pct_of_supply": 3.8902,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "7ztK8zB57UPSwsz9FAnUaGwuCNaP9J2hrKKq6cWrY2dX",
+          "owner": "CFiMcShQfm9zjn9BoRFHwFhtNFD1tCoTmkfcK6pHsN1f",
+          "uiAmount": 28977165.418906,
+          "pct_of_supply": 3.0036,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "2ZQDS55KQtELg7pw6B4scXULqrmX6Ms7HD5dvuu8iDw8",
+          "owner": "Cz2dnPJteQvdpn2tiNHxQG5X9B7UGijMYaq4yr7NKf2E",
+          "uiAmount": 26435961.376646,
+          "pct_of_supply": 2.7402,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "7gttKWHVkVwTNUhdCDC977AdeHQqbQR853UuoXUg4RTA",
+          "owner": "52TLkeXSU18AVD6L7dMKeiBdKJSUxok8dLydjh5fWqoD",
+          "uiAmount": 23929195.580847,
+          "pct_of_supply": 2.4804,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "HYakaBAWoBdrfofrFNxydDtCzfncNViCezy4tmYqQBu8",
+          "owner": "BCWvAox5zaVXDSShJdaqDeSg2tzweEbrErT2SqQSnNum",
+          "uiAmount": 22060178.393827,
+          "pct_of_supply": 2.2866,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "ES7S1k1ViS2ZhczQRYFNmy4YSKAyXcCvxtX9sCCVVfYd",
+          "owner": "8iFKpRLJLUjKT479HQPqyiqr5UNySAbYtEGQNcjiNJgA",
+          "uiAmount": 21269263.700056,
+          "pct_of_supply": 2.2047,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "HC1ezCRMXfnLgJC479zCTMqrNDLpbCPQDzrAxkMgNGpx",
+          "owner": "6DX6VkkvvVZADxv3Zep5FNWGuMVKX7DfaEYN9g9USUid",
+          "uiAmount": 18201593.378505,
+          "pct_of_supply": 1.8867,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "AjgpL9EBH8RbyTuNqsYVwJUdCEBHbcDwNrEHEcVQDutr",
+          "owner": "HANcjmXUgZ5as9nUFcKC7ang9hwJcMYE7fCF5LrXZf4j",
+          "uiAmount": 17884784.677932,
+          "pct_of_supply": 1.8538,
+          "excluded": false,
+          "exclusion_reason": null
+        }
+      ],
+      "signal_score": 16.77,
+      "signal_breakdown": {
+        "volume_surge_pts": 9.27,
+        "buy_sell_pressure_pts": 7.5,
+        "price_momentum_pts": 0.0,
+        "volume_detail": {
+          "volume_m5": 1516.64,
+          "volume_h1": 22916.37,
+          "surge_ratio_5m_runrate_vs_1h": 0.794
+        },
+        "buy_sell_detail": {
+          "basis": "m5",
+          "buys": 14,
+          "sells": 21,
+          "buy_ratio": 0.4
+        },
+        "momentum_detail": {
+          "m5_pct": -19.97,
+          "h1_pct": -58.03,
+          "h24_pct": -69.27,
+          "m5_pts": 0.0,
+          "h1_pts": 0.0,
+          "h24_pts": 0.0
+        }
+      },
+      "checks": [
+        {
+          "gate": "RISK_LIQUIDITY",
+          "passed": true,
+          "reason": "RISK: liquidity $8,609.21 = 430.46x buy size $20.00 (>= 10x)",
+          "numbers": {
+            "liquidity_usd": 8609.21,
+            "buy_size_usd": 20.0,
+            "threshold_usd": 200.0,
+            "liquidity_multiple": 430.46
+          }
+        },
+        {
+          "gate": "RUG_AUTHORITY",
+          "passed": true,
+          "reason": "RUG: mint_authority=null, freeze_authority=null, no dangerous Token-2022 extensions",
+          "numbers": {
+            "mint_authority": null,
+            "freeze_authority": null,
+            "token2022_risks": []
+          }
+        },
+        {
+          "gate": "WHALE_TOP10",
+          "passed": false,
+          "reason": "WHALE: top-10 holders ex-LP 28.18% > 22% (raw incl. LP/pool 61.13%) [source: rugcheck_topHolders_fallback]",
+          "numbers": {
+            "top10_pct_ex_lp": 28.18,
+            "top10_pct_raw": 61.13,
+            "holder_source": "rugcheck_topHolders_fallback",
+            "max_top10_pct": 22.0
+          }
+        }
+      ],
+      "gates_passed": false,
+      "verdict": "VETOED",
+      "verdict_reasons": [
+        "WHALE: top-10 holders ex-LP 28.18% > 22% (raw incl. LP/pool 61.13%) [source: rugcheck_topHolders_fallback]"
+      ],
+      "veto_reasons": [
+        "WHALE: top-10 holders ex-LP 28.18% > 22% (raw incl. LP/pool 61.13%) [source: rugcheck_topHolders_fallback]"
+      ],
+      "entry": null
+    },
+    {
+      "mint": "EAWaoQDhMYGPVqzctMGCbJaHD5J4sVdnGcmkivtt94wa",
+      "symbol": "INSTAR",
+      "name": "INSTAR / SOL",
+      "sources": [
+        "geckoterminal"
+      ],
+      "created_at": "2026-12-26T22:58:00Z",
+      "pool_addresses": [
+        "21SYQgejdx3q1ALEP6Ab2cTbzUkACPoBiy2RjwRdYpK6"
+      ],
+      "price_usd": 1.567133710245276e-05,
+      "liquidity_usd": 8537.4812,
+      "liquidity_by_source": {
+        "geckoterminal": 8537.4812
+      },
+      "liquidity_multiple_x_buy_size": 426.874,
+      "buy_size_usd": 20.0,
+      "volume_m5": 183.2182701961,
+      "volume_h1": 183.2182701961,
+      "volume_h24": 183.2182701961,
+      "buys_m5": 7,
+      "sells_m5": 0,
+      "price_change_m5": 278.597,
+      "price_change_h1": 278.597,
+      "price_change_h24": 278.597,
+      "authorities_ok": true,
+      "authorities_endpoint": "api.mainnet-beta.solana.com",
+      "mint_authority": null,
+      "freeze_authority": null,
+      "token_program": "spl-token-2022",
+      "token2022_risks": [],
+      "supply_ui": 952753195.9919,
+      "supply_source": "api.mainnet-beta.solana.com",
+      "holders_checked": true,
+      "top10_pct_ex_lp": 0.0,
+      "top10_pct_raw": 100.0,
+      "holder_source": "rugcheck_topHolders_fallback",
+      "holder_notes": "RPC getTokenLargestAccounts rate-limited; RugCheck indexed topHolders used and labeled",
+      "holders_sample": [
+        {
+          "address": "9mFAhApZZ9yzGxU2oBQjErSnjL4MwgQjGJpy4tijW2kk",
+          "owner": "NvSvnJrAR6oXLzgJn4gPbcXh7cNoWkfKPqbiiWqdBwQ",
+          "uiAmount": 952753195.991913,
+          "pct_of_supply": 100.0,
+          "excluded": true,
+          "exclusion_reason": "pool_or_known_account"
+        },
+        {
+          "address": "E2cRvtk7ygKWRJmvxsdXQ3oKod1L3NAGeKdcqCbSCDQW",
+          "owner": "6WWPMtWiMRvnb4R41iZktsksnQKaW33CeB9M6wLgH6RP",
+          "uiAmount": 0.0,
+          "pct_of_supply": 0.0,
+          "excluded": false,
+          "exclusion_reason": null
+        }
+      ],
+      "signal_score": 100.0,
+      "signal_breakdown": {
+        "volume_surge_pts": 35.0,
+        "buy_sell_pressure_pts": 30.0,
+        "price_momentum_pts": 35.0,
+        "volume_detail": {
+          "volume_m5": 183.22,
+          "volume_h1": 183.22,
+          "surge_ratio_5m_runrate_vs_1h": 12.0
+        },
+        "buy_sell_detail": {
+          "basis": "m5",
+          "buys": 7,
+          "sells": 0,
+          "buy_ratio": 1.0
+        },
+        "momentum_detail": {
+          "m5_pct": 278.6,
+          "h1_pct": 278.6,
+          "h24_pct": 278.6,
+          "m5_pts": 15.0,
+          "h1_pts": 12.0,
+          "h24_pts": 8.0
+        }
+      },
+      "checks": [
+        {
+          "gate": "RISK_LIQUIDITY",
+          "passed": true,
+          "reason": "RISK: liquidity $8,537.48 = 426.87x buy size $20.00 (>= 10x)",
+          "numbers": {
+            "liquidity_usd": 8537.48,
+            "buy_size_usd": 20.0,
+            "threshold_usd": 200.0,
+            "liquidity_multiple": 426.87
+          }
+        },
+        {
+          "gate": "RUG_AUTHORITY",
+          "passed": true,
+          "reason": "RUG: mint_authority=null, freeze_authority=null, no dangerous Token-2022 extensions",
+          "numbers": {
+            "mint_authority": null,
+            "freeze_authority": null,
+            "token2022_risks": []
+          }
+        },
+        {
+          "gate": "WHALE_TOP10",
+          "passed": true,
+          "reason": "WHALE: top-10 holders ex-LP 0.00% <= 22% (raw incl. LP/pool 100.00%) [source: rugcheck_topHolders_fallback]",
+          "numbers": {
+            "top10_pct_ex_lp": 0.0,
+            "top10_pct_raw": 100.0,
+            "holder_source": "rugcheck_topHolders_fallback",
+            "max_top10_pct": 22.0
+          }
+        }
+      ],
+      "gates_passed": true,
+      "verdict": "PASSED_NO_ENTRY",
+      "verdict_reasons": [
+        "max open positions 3 reached"
+      ],
+      "veto_reasons": [],
+      "entry": null
+    },
+    {
+      "mint": "CcRjANSDkaQXbnVUdvcPZQBHPFiXNwAtKrhNoizJDaLu",
+      "symbol": "BROK",
+      "name": "BROK / SOL",
+      "sources": [
+        "geckoterminal",
+        "jupiter"
+      ],
+      "created_at": "2026-12-26T22:57:52Z",
+      "pool_addresses": [
+        "GCKihCB8bv2Fa2vCjCSXZMzNmZDSVZDRXiZvuwksSPma"
+      ],
+      "price_usd": 9.928231782601071e-06,
+      "liquidity_usd": 5782.6775,
+      "liquidity_by_source": {
+        "geckoterminal": 5782.6775,
+        "jupiter": 275.144257304878
+      },
+      "liquidity_multiple_x_buy_size": 289.134,
+      "buy_size_usd": 20.0,
+      "volume_m5": 106.8897493706,
+      "volume_h1": 106.8897493706,
+      "volume_h24": 106.8897493706,
+      "buys_m5": 4,
+      "sells_m5": 0,
+      "price_change_m5": 129.137,
+      "price_change_h1": 129.137,
+      "price_change_h24": 129.137,
+      "authorities_ok": true,
+      "authorities_endpoint": "api.mainnet-beta.solana.com",
+      "mint_authority": null,
+      "freeze_authority": null,
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "token2022_risks": [],
+      "supply_ui": 957252671.5737,
+      "supply_source": "api.mainnet-beta.solana.com",
+      "holders_checked": true,
+      "top10_pct_ex_lp": 0.0,
+      "top10_pct_raw": 100.1559,
+      "holder_source": "rugcheck_topHolders_fallback",
+      "holder_notes": "RPC getTokenLargestAccounts rate-limited; RugCheck indexed topHolders used and labeled",
+      "holders_sample": [
+        {
+          "address": "39z51MG8yypfSCCShQxY3WCfjUS32CG7DGy8P2hg82Zz",
+          "owner": "AuSpqAaPehYevH47mp5pde14AJccB2Pw5cP7dEjSBu2G",
+          "uiAmount": 958745444.228916,
+          "pct_of_supply": 100.1559,
+          "excluded": true,
+          "exclusion_reason": "pool_or_known_account"
+        },
+        {
+          "address": "FQd7hD8C7R1FzMWhuN7vamfTjJ37BXGDL4FU4t5CxNkd",
+          "owner": "6WWPMtWiMRvnb4R41iZktsksnQKaW33CeB9M6wLgH6RP",
+          "uiAmount": 0.0,
+          "pct_of_supply": 0.0,
+          "excluded": false,
+          "exclusion_reason": null
+        }
+      ],
+      "signal_score": 100.0,
+      "signal_breakdown": {
+        "volume_surge_pts": 35.0,
+        "buy_sell_pressure_pts": 30.0,
+        "price_momentum_pts": 35.0,
+        "volume_detail": {
+          "volume_m5": 106.89,
+          "volume_h1": 106.89,
+          "surge_ratio_5m_runrate_vs_1h": 12.0
+        },
+        "buy_sell_detail": {
+          "basis": "m5",
+          "buys": 4,
+          "sells": 0,
+          "buy_ratio": 1.0
+        },
+        "momentum_detail": {
+          "m5_pct": 129.14,
+          "h1_pct": 129.14,
+          "h24_pct": 129.14,
+          "m5_pts": 15.0,
+          "h1_pts": 12.0,
+          "h24_pts": 8.0
+        }
+      },
+      "checks": [
+        {
+          "gate": "RISK_LIQUIDITY",
+          "passed": true,
+          "reason": "RISK: liquidity $5,782.68 = 289.13x buy size $20.00 (>= 10x)",
+          "numbers": {
+            "liquidity_usd": 5782.68,
+            "buy_size_usd": 20.0,
+            "threshold_usd": 200.0,
+            "liquidity_multiple": 289.13
+          }
+        },
+        {
+          "gate": "RUG_AUTHORITY",
+          "passed": true,
+          "reason": "RUG: mint_authority=null, freeze_authority=null, no dangerous Token-2022 extensions",
+          "numbers": {
+            "mint_authority": null,
+            "freeze_authority": null,
+            "token2022_risks": []
+          }
+        },
+        {
+          "gate": "WHALE_TOP10",
+          "passed": true,
+          "reason": "WHALE: top-10 holders ex-LP 0.00% <= 22% (raw incl. LP/pool 100.16%) [source: rugcheck_topHolders_fallback]",
+          "numbers": {
+            "top10_pct_ex_lp": 0.0,
+            "top10_pct_raw": 100.16,
+            "holder_source": "rugcheck_topHolders_fallback",
+            "max_top10_pct": 22.0
+          }
+        }
+      ],
+      "gates_passed": true,
+      "verdict": "PASSED_NO_ENTRY",
+      "verdict_reasons": [
+        "max open positions 3 reached"
+      ],
+      "veto_reasons": [],
+      "entry": null
+    },
+    {
+      "mint": "4L6NwGmU8XDpTySGM7e9oZnFgzEbB7zYgKDyhNY1pump",
+      "symbol": "CHIMP",
+      "name": "CHIMP / SOL",
+      "sources": [
+        "geckoterminal"
+      ],
+      "created_at": "2026-12-26T22:57:58Z",
+      "pool_addresses": [
+        "2M9vYLBZrPnBfHVqFZvahu2QhktkD1N2WRmNLLHHnW6C"
+      ],
+      "price_usd": 5.994145543522905e-06,
+      "liquidity_usd": 4728.3638,
+      "liquidity_by_source": {
+        "geckoterminal": 4728.3638
+      },
+      "liquidity_multiple_x_buy_size": 236.418,
+      "buy_size_usd": 20.0,
+      "volume_m5": 87.2839524829,
+      "volume_h1": 87.2839524829,
+      "volume_h24": 87.2839524829,
+      "buys_m5": 19,
+      "sells_m5": 21,
+      "price_change_m5": 256.409,
+      "price_change_h1": 256.409,
+      "price_change_h24": 256.409,
+      "authorities_ok": true,
+      "authorities_endpoint": "api.mainnet-beta.solana.com",
+      "mint_authority": null,
+      "freeze_authority": null,
+      "token_program": "spl-token-2022",
+      "token2022_risks": [],
+      "supply_ui": 2000000000.0,
+      "supply_source": "api.mainnet-beta.solana.com",
+      "holders_checked": true,
+      "top10_pct_ex_lp": 50.2416,
+      "top10_pct_raw": 100.0,
+      "holder_source": "rugcheck_topHolders_fallback",
+      "holder_notes": "RPC getTokenLargestAccounts rate-limited; RugCheck indexed topHolders used and labeled",
+      "holders_sample": [
+        {
+          "address": "8jW3p3X8SnQvhkPWVP3CPCUD5XguQY3Px6RMsVCnQn6v",
+          "owner": "BwWK17cbHxwWBKZkUYvzxLcNQ1YVyaFezduWbtm2de6s",
+          "uiAmount": 1003975256.429832,
+          "pct_of_supply": 50.1988,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "BtoeRWzNsrWTdr7ZEeBcrRMroQk6DKwJTvSTcbGKED6o",
+          "owner": "2M9vYLBZrPnBfHVqFZvahu2QhktkD1N2WRmNLLHHnW6C",
+          "uiAmount": 995167118.816423,
+          "pct_of_supply": 49.7584,
+          "excluded": true,
+          "exclusion_reason": "owner_is_pool_or_known_protocol"
+        },
+        {
+          "address": "4xrk4FJviVuxp7kj82dgu66cyV5eA2FUxV8dVX6QT1sB",
+          "owner": "AExDU6vAKqti8oxzQA3N6jdcWZCYk8uaWjek2xhwCcux",
+          "uiAmount": 857624.753745,
+          "pct_of_supply": 0.0429,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "7xJtAd7YoatNXBLqwFCswUvJkbasazDMZ6QEmiuqqk6M",
+          "owner": "AXWp8VW48BELkAwcYyPrePa33phToQ7toKMbhGi8iKeP",
+          "uiAmount": 0.0,
+          "pct_of_supply": 0.0,
+          "excluded": false,
+          "exclusion_reason": null
+        }
+      ],
+      "signal_score": 83.12,
+      "signal_breakdown": {
+        "volume_surge_pts": 35.0,
+        "buy_sell_pressure_pts": 13.12,
+        "price_momentum_pts": 35.0,
+        "volume_detail": {
+          "volume_m5": 87.28,
+          "volume_h1": 87.28,
+          "surge_ratio_5m_runrate_vs_1h": 12.0
+        },
+        "buy_sell_detail": {
+          "basis": "m5",
+          "buys": 19,
+          "sells": 21,
+          "buy_ratio": 0.475
+        },
+        "momentum_detail": {
+          "m5_pct": 256.41,
+          "h1_pct": 256.41,
+          "h24_pct": 256.41,
+          "m5_pts": 15.0,
+          "h1_pts": 12.0,
+          "h24_pts": 8.0
+        }
+      },
+      "checks": [
+        {
+          "gate": "RISK_LIQUIDITY",
+          "passed": true,
+          "reason": "RISK: liquidity $4,728.36 = 236.42x buy size $20.00 (>= 10x)",
+          "numbers": {
+            "liquidity_usd": 4728.36,
+            "buy_size_usd": 20.0,
+            "threshold_usd": 200.0,
+            "liquidity_multiple": 236.42
+          }
+        },
+        {
+          "gate": "RUG_AUTHORITY",
+          "passed": true,
+          "reason": "RUG: mint_authority=null, freeze_authority=null, no dangerous Token-2022 extensions",
+          "numbers": {
+            "mint_authority": null,
+            "freeze_authority": null,
+            "token2022_risks": []
+          }
+        },
+        {
+          "gate": "WHALE_TOP10",
+          "passed": false,
+          "reason": "WHALE: top-10 holders ex-LP 50.24% > 22% (raw incl. LP/pool 100.00%) [source: rugcheck_topHolders_fallback]",
+          "numbers": {
+            "top10_pct_ex_lp": 50.24,
+            "top10_pct_raw": 100.0,
+            "holder_source": "rugcheck_topHolders_fallback",
+            "max_top10_pct": 22.0
+          }
+        }
+      ],
+      "gates_passed": false,
+      "verdict": "VETOED",
+      "verdict_reasons": [
+        "WHALE: top-10 holders ex-LP 50.24% > 22% (raw incl. LP/pool 100.00%) [source: rugcheck_topHolders_fallback]"
+      ],
+      "veto_reasons": [
+        "WHALE: top-10 holders ex-LP 50.24% > 22% (raw incl. LP/pool 100.00%) [source: rugcheck_topHolders_fallback]"
+      ],
+      "entry": null
+    },
+    {
+      "mint": "3ghLLKKhqPvApqprDVCCagXQK1f3YGSrShpEis1xpump",
+      "symbol": "Damien",
+      "name": "Damien / SOL",
+      "sources": [
+        "geckoterminal",
+        "jupiter"
+      ],
+      "created_at": "2026-12-26T22:58:24Z",
+      "pool_addresses": [
+        "2L1QgZEgsFFFdgRQNrSBbfPSomqdj8upDACzYo8U6yxY",
+        "3ghLLKKhqPvApqprDVCCagXQK1f3YGSrShpEis1xpump"
+      ],
+      "price_usd": 7.944114390375594e-06,
+      "liquidity_usd": 4551.0923989661715,
+      "liquidity_by_source": {
+        "geckoterminal": 3126.1635,
+        "jupiter": 4551.0923989661715
+      },
+      "liquidity_multiple_x_buy_size": 227.555,
+      "buy_size_usd": 20.0,
+      "volume_m5": 4214.5460054258,
+      "volume_h1": 4214.5460054258,
+      "volume_h24": 4214.5460054258,
+      "buys_m5": 72,
+      "sells_m5": 28,
+      "price_change_m5": 345.6,
+      "price_change_h1": 345.6,
+      "price_change_h24": 345.6,
+      "authorities_ok": true,
+      "authorities_endpoint": "api.mainnet-beta.solana.com",
+      "mint_authority": null,
+      "freeze_authority": null,
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "token2022_risks": [],
+      "supply_ui": 1000000000.0,
+      "supply_source": "api.mainnet-beta.solana.com",
+      "holders_checked": true,
+      "top10_pct_ex_lp": 23.0937,
+      "top10_pct_raw": 54.3619,
+      "holder_source": "rugcheck_topHolders_fallback",
+      "holder_notes": "RPC getTokenLargestAccounts rate-limited; RugCheck indexed topHolders used and labeled",
+      "holders_sample": [
+        {
+          "address": "9Evq6zzHQ8bmxAdhJUA5wtsJNNvFFNHRZAZWCVrUwTqE",
+          "owner": "2L1QgZEgsFFFdgRQNrSBbfPSomqdj8upDACzYo8U6yxY",
+          "uiAmount": 327844700.259194,
+          "pct_of_supply": 32.7845,
+          "excluded": true,
+          "exclusion_reason": "owner_is_pool_or_known_protocol"
+        },
+        {
+          "address": "DxpGwn69oVrNRjXd2fs8bgwBXPnsh3j2W6ncX2JZTE79",
+          "owner": "J9mnzdvz2yd3gPMq5pwNtcYPchHpKJaafEaAcksVc9Kf",
+          "uiAmount": 32657214.40339,
+          "pct_of_supply": 3.2657,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "FoFdQvSsQ8efd1H2X6XCyhZ2g43d9B1EAWv6i9rgkovU",
+          "owner": "8jdSYvAhEcwgUmnrx3XJZh6Qsk3iYsYMQJxWAwJ4qVW6",
+          "uiAmount": 28306640.107073,
+          "pct_of_supply": 2.8307,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "AdbZoQmmKZ5bsyfMoVPPKjEZoLJdPkvjjHmdyM4oZaci",
+          "owner": "4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9",
+          "uiAmount": 27981357.902804,
+          "pct_of_supply": 2.7981,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "4hE79et6yQbxrXqFh9RuGVdQRP3HqPbxGqvcjVEP5ty2",
+          "owner": "428w59pAD6uPw1aDgChDdZHcwYB8EfBS3C67puyiMJLb",
+          "uiAmount": 23640736.976149,
+          "pct_of_supply": 2.3641,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "BT9VVEYMck1fvJzk6mAnEnj5kVK2ZGqmsWYynaQPf3Sd",
+          "owner": "4Ty2baYiER7MrjTdM742zS9KnkfbRL6NWBBwAfDdcbuH",
+          "uiAmount": 22359450.475689,
+          "pct_of_supply": 2.2359,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "12A3zadAFFbpktBavwBDszgQckppAJaXfffXyC5YpLvn",
+          "owner": "GeniusR2TGzzYPNaM3N3cg4QosE3QjUMxmwCmw27R3T3",
+          "uiAmount": 22186137.601547,
+          "pct_of_supply": 2.2186,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "2qk8Si3wBeTHob4cBWFPb1pR3Hdks93xAVv87RHgyCN7",
+          "owner": "HpmPWQLTGjjAraja35Hx8VzsSGt9JdpGX2NqHW68usd5",
+          "uiAmount": 21935397.654254,
+          "pct_of_supply": 2.1935,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "A4nZKRvNKzgK4PUTR6pA2utvfo8fgUEBGrNpbYeXYMST",
+          "owner": "BLbAr8VL6akdTtjPPdRAwnSvBRegYjjRuuXQB494FdNW",
+          "uiAmount": 18894331.474555,
+          "pct_of_supply": 1.8894,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "6ittLMZAtgDiiYN83c6Z1ze7jwGVMWjVtja5hFQpJH5A",
+          "owner": "7fsiheYNmVGk1eVfgDWQA75UwpKV6Jmvaq5XMj191UQ2",
+          "uiAmount": 17812942.530621,
+          "pct_of_supply": 1.7813,
+          "excluded": false,
+          "exclusion_reason": null
+        }
+      ],
+      "signal_score": 100.0,
+      "signal_breakdown": {
+        "volume_surge_pts": 35.0,
+        "buy_sell_pressure_pts": 30.0,
+        "price_momentum_pts": 35.0,
+        "volume_detail": {
+          "volume_m5": 4214.55,
+          "volume_h1": 4214.55,
+          "surge_ratio_5m_runrate_vs_1h": 12.0
+        },
+        "buy_sell_detail": {
+          "basis": "m5",
+          "buys": 72,
+          "sells": 28,
+          "buy_ratio": 0.72
+        },
+        "momentum_detail": {
+          "m5_pct": 345.6,
+          "h1_pct": 345.6,
+          "h24_pct": 345.6,
+          "m5_pts": 15.0,
+          "h1_pts": 12.0,
+          "h24_pts": 8.0
+        }
+      },
+      "checks": [
+        {
+          "gate": "RISK_LIQUIDITY",
+          "passed": true,
+          "reason": "RISK: liquidity $4,551.09 = 227.55x buy size $20.00 (>= 10x)",
+          "numbers": {
+            "liquidity_usd": 4551.09,
+            "buy_size_usd": 20.0,
+            "threshold_usd": 200.0,
+            "liquidity_multiple": 227.55
+          }
+        },
+        {
+          "gate": "RUG_AUTHORITY",
+          "passed": true,
+          "reason": "RUG: mint_authority=null, freeze_authority=null, no dangerous Token-2022 extensions",
+          "numbers": {
+            "mint_authority": null,
+            "freeze_authority": null,
+            "token2022_risks": []
+          }
+        },
+        {
+          "gate": "WHALE_TOP10",
+          "passed": false,
+          "reason": "WHALE: top-10 holders ex-LP 23.09% > 22% (raw incl. LP/pool 54.36%) [source: rugcheck_topHolders_fallback]",
+          "numbers": {
+            "top10_pct_ex_lp": 23.09,
+            "top10_pct_raw": 54.36,
+            "holder_source": "rugcheck_topHolders_fallback",
+            "max_top10_pct": 22.0
+          }
+        }
+      ],
+      "gates_passed": false,
+      "verdict": "VETOED",
+      "verdict_reasons": [
+        "WHALE: top-10 holders ex-LP 23.09% > 22% (raw incl. LP/pool 54.36%) [source: rugcheck_topHolders_fallback]"
+      ],
+      "veto_reasons": [
+        "WHALE: top-10 holders ex-LP 23.09% > 22% (raw incl. LP/pool 54.36%) [source: rugcheck_topHolders_fallback]"
+      ],
+      "entry": null
+    },
+    {
+      "mint": "B3TfNXDYHZPkemQufUbbUA96nr23VZztW7h6P8TV9PNP",
+      "symbol": "PNP",
+      "name": "PNP / SOL",
+      "sources": [
+        "geckoterminal"
+      ],
+      "created_at": "2026-12-26T22:57:58Z",
+      "pool_addresses": [
+        "4MeM92dyCbc48DKzxojWZNLiDY4RPGBDhCELtMexmeBH"
+      ],
+      "price_usd": 8.285716863455647e-06,
+      "liquidity_usd": 4144.1472,
+      "liquidity_by_source": {
+        "geckoterminal": 4144.1472
+      },
+      "liquidity_multiple_x_buy_size": 207.207,
+      "buy_size_usd": 20.0,
+      "volume_m5": 3564.083251215,
+      "volume_h1": 3564.083251215,
+      "volume_h24": 3564.083251215,
+      "buys_m5": 109,
+      "sells_m5": 55,
+      "price_change_m5": 152.357,
+      "price_change_h1": 152.357,
+      "price_change_h24": 152.357,
+      "authorities_ok": true,
+      "authorities_endpoint": "api.mainnet-beta.solana.com",
+      "mint_authority": null,
+      "freeze_authority": null,
+      "token_program": "spl-token",
+      "token2022_risks": [],
+      "supply_ui": 1000000000.0,
+      "supply_source": "api.mainnet-beta.solana.com",
+      "holders_checked": true,
+      "top10_pct_ex_lp": 32.5669,
+      "top10_pct_raw": 63.2716,
+      "holder_source": "rugcheck_topHolders_fallback",
+      "holder_notes": "RPC getTokenLargestAccounts rate-limited; RugCheck indexed topHolders used and labeled",
+      "holders_sample": [
+        {
+          "address": "HXHpwVnCEBsGXXM12rUUUB9o965ck1nYgPpXh2Vq6qMm",
+          "owner": "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC",
+          "uiAmount": 330872644.130515,
+          "pct_of_supply": 33.0873,
+          "excluded": true,
+          "exclusion_reason": "pool_or_known_account"
+        },
+        {
+          "address": "8LqDMwRRG6gE815gzAhARtkck6kiDvabnsPMJa2w9Gdd",
+          "owner": "hjNcqVzxFjF2ESgkXs9CCnVpFaBmci8D7QDjvEkf5uV",
+          "uiAmount": 41277785.009063,
+          "pct_of_supply": 4.1278,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "GhBZgxsCBhE9JCxuHQ2ZvULKimusAouZCHQfC6gXbCfL",
+          "owner": "3RmFQYGYcbH58X7VnXH2HGKC6ja9YfdXPYDjpmJkRkJ8",
+          "uiAmount": 38171280.896674,
+          "pct_of_supply": 3.8171,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "AXmYoSiGvUQ9bKBB5eQo5fscSyeWhgi6o3d7haehkQqy",
+          "owner": "9wCQEFEr2fEjnuHdipdDHVoCW25wSdFfVaYBAfjs7gGA",
+          "uiAmount": 37656010.975046,
+          "pct_of_supply": 3.7656,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "AXB5hUu2EgN5he8uebZTo3TiXdYfWwgjzz8ZuXDaCUTm",
+          "owner": "a16ZRRPYzkCgED9ECcFd9vdrFzW775Z2DqmAEsSZDGE",
+          "uiAmount": 36974684.868507,
+          "pct_of_supply": 3.6975,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "4YPZPRjPurjvXGC2Rk8ypcZrtkfZjh4UbihYUuKfQM2J",
+          "owner": "sAdNbe1cKNMDqDsa4npB3TfL62T14uAo2MsUQfLvzLT",
+          "uiAmount": 33333019.697435,
+          "pct_of_supply": 3.3333,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "3h8qQZNTmy2HrG1U1exdT3d9bdhDPP4uPRkAK15n1kj5",
+          "owner": "5hAgYC8TJCcEZV7LTXAzkTrm7YL29YXyQQJPCNrG84zM",
+          "uiAmount": 32071495.627457,
+          "pct_of_supply": 3.2071,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "9YLGQ6VE2eeB6tWc4eEFbeKCDm8dxJScfm5339tRmfMk",
+          "owner": "82Pp88WrjpUFDtryp3LJ862xLVnA1Udprqiq78itHjpD",
+          "uiAmount": 31126447.889449,
+          "pct_of_supply": 3.1126,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "3apV2K73T9xqNqBykkHRLwrYJTPREh7ieH1MkUC65jwv",
+          "owner": "E9dZhfLwzTyvuEjcjvia3auKF2P1ni6mw7feeTA9BbsT",
+          "uiAmount": 26038751.898681,
+          "pct_of_supply": 2.6039,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "9kF6N2bE5qwUNUriScsihyYf2XM73UhmLtMrhN7yueP7",
+          "owner": "BTSbr1oj6wwcxG18xyGCEyi4fNEF2YJ4HBddpbLiTu1e",
+          "uiAmount": 25193965.618271,
+          "pct_of_supply": 2.5194,
+          "excluded": false,
+          "exclusion_reason": null
+        }
+      ],
+      "signal_score": 97.35,
+      "signal_breakdown": {
+        "volume_surge_pts": 35.0,
+        "buy_sell_pressure_pts": 27.35,
+        "price_momentum_pts": 35.0,
+        "volume_detail": {
+          "volume_m5": 3564.08,
+          "volume_h1": 3564.08,
+          "surge_ratio_5m_runrate_vs_1h": 12.0
+        },
+        "buy_sell_detail": {
+          "basis": "m5",
+          "buys": 109,
+          "sells": 55,
+          "buy_ratio": 0.665
+        },
+        "momentum_detail": {
+          "m5_pct": 152.36,
+          "h1_pct": 152.36,
+          "h24_pct": 152.36,
+          "m5_pts": 15.0,
+          "h1_pts": 12.0,
+          "h24_pts": 8.0
+        }
+      },
+      "checks": [
+        {
+          "gate": "RISK_LIQUIDITY",
+          "passed": true,
+          "reason": "RISK: liquidity $4,144.15 = 207.21x buy size $20.00 (>= 10x)",
+          "numbers": {
+            "liquidity_usd": 4144.15,
+            "buy_size_usd": 20.0,
+            "threshold_usd": 200.0,
+            "liquidity_multiple": 207.21
+          }
+        },
+        {
+          "gate": "RUG_AUTHORITY",
+          "passed": true,
+          "reason": "RUG: mint_authority=null, freeze_authority=null, no dangerous Token-2022 extensions",
+          "numbers": {
+            "mint_authority": null,
+            "freeze_authority": null,
+            "token2022_risks": []
+          }
+        },
+        {
+          "gate": "WHALE_TOP10",
+          "passed": false,
+          "reason": "WHALE: top-10 holders ex-LP 32.57% > 22% (raw incl. LP/pool 63.27%) [source: rugcheck_topHolders_fallback]",
+          "numbers": {
+            "top10_pct_ex_lp": 32.57,
+            "top10_pct_raw": 63.27,
+            "holder_source": "rugcheck_topHolders_fallback",
+            "max_top10_pct": 22.0
+          }
+        }
+      ],
+      "gates_passed": false,
+      "verdict": "VETOED",
+      "verdict_reasons": [
+        "WHALE: top-10 holders ex-LP 32.57% > 22% (raw incl. LP/pool 63.27%) [source: rugcheck_topHolders_fallback]"
+      ],
+      "veto_reasons": [
+        "WHALE: top-10 holders ex-LP 32.57% > 22% (raw incl. LP/pool 63.27%) [source: rugcheck_topHolders_fallback]"
+      ],
+      "entry": null
+    },
+    {
+      "mint": "2TzSeFHeXVWyx7DSWQyvxCvzfMe72VHLnrj8oaHLpump",
+      "symbol": "Fox",
+      "name": "Fox / SOL",
+      "sources": [
+        "geckoterminal"
+      ],
+      "created_at": "2026-12-26T22:57:44Z",
+      "pool_addresses": [
+        "C9xPs5YvrbwjTbXSmM8sKwNq5jfarMUfbxeBWLb2Wmpu"
+      ],
+      "price_usd": 3.2526417818027027e-07,
+      "liquidity_usd": 189.7199,
+      "liquidity_by_source": {
+        "geckoterminal": 189.7199
+      },
+      "liquidity_multiple_x_buy_size": 9.486,
+      "buy_size_usd": 20.0,
+      "volume_m5": 483.9919398058,
+      "volume_h1": 483.9919398058,
+      "volume_h24": 483.9919398058,
+      "buys_m5": 46,
+      "sells_m5": 37,
+      "price_change_m5": -85.003,
+      "price_change_h1": -85.003,
+      "price_change_h24": -85.003,
+      "authorities_ok": true,
+      "authorities_endpoint": "api.mainnet-beta.solana.com",
+      "mint_authority": null,
+      "freeze_authority": null,
+      "token_program": "spl-token-2022",
+      "token2022_risks": [],
+      "supply_ui": 2000000000.0,
+      "supply_source": "api.mainnet-beta.solana.com",
+      "holders_checked": false,
+      "top10_pct_ex_lp": null,
+      "top10_pct_raw": null,
+      "holder_source": null,
+      "holder_notes": null,
+      "holders_sample": [],
+      "signal_score": 54.07,
+      "signal_breakdown": {
+        "volume_surge_pts": 35.0,
+        "buy_sell_pressure_pts": 19.07,
+        "price_momentum_pts": 0.0,
+        "volume_detail": {
+          "volume_m5": 483.99,
+          "volume_h1": 483.99,
+          "surge_ratio_5m_runrate_vs_1h": 12.0
+        },
+        "buy_sell_detail": {
+          "basis": "m5",
+          "buys": 46,
+          "sells": 37,
+          "buy_ratio": 0.554
+        },
+        "momentum_detail": {
+          "m5_pct": -85.0,
+          "h1_pct": -85.0,
+          "h24_pct": -85.0,
+          "m5_pts": 0.0,
+          "h1_pts": 0.0,
+          "h24_pts": 0.0
+        }
+      },
+      "checks": [
+        {
+          "gate": "RISK_LIQUIDITY",
+          "passed": false,
+          "reason": "RISK: liquidity $189.72 < 10x buy size $200.00 (only 9.49x; buy $20.00)",
+          "numbers": {
+            "liquidity_usd": 189.72,
+            "buy_size_usd": 20.0,
+            "threshold_usd": 200.0,
+            "liquidity_multiple": 9.49
+          }
+        },
+        {
+          "gate": "RUG_AUTHORITY",
+          "passed": true,
+          "reason": "RUG: mint_authority=null, freeze_authority=null, no dangerous Token-2022 extensions",
+          "numbers": {
+            "mint_authority": null,
+            "freeze_authority": null,
+            "token2022_risks": []
+          }
+        }
+      ],
+      "gates_passed": false,
+      "verdict": "VETOED",
+      "verdict_reasons": [
+        "RISK: liquidity $189.72 < 10x buy size $200.00 (only 9.49x; buy $20.00)"
+      ],
+      "veto_reasons": [
+        "RISK: liquidity $189.72 < 10x buy size $200.00 (only 9.49x; buy $20.00)"
+      ],
+      "entry": null
+    },
+    {
+      "mint": "BAEKVvGFCzCAEDSE5Zc6KPCcMtaA2ZJd12kb7KPFpump",
+      "symbol": "call",
+      "name": "call / SOL",
+      "sources": [
+        "geckoterminal",
+        "jupiter"
+      ],
+      "created_at": "2026-12-26T22:58:16Z",
+      "pool_addresses": [
+        "5hnE8zuuBT2QiAb73MqByWDb233wYibCjfA2p8uWYbbS",
+        "BAEKVvGFCzCAEDSE5Zc6KPCcMtaA2ZJd12kb7KPFpump"
+      ],
+      "price_usd": 1.9579000853551213e-07,
+      "liquidity_usd": 212.14546188548474,
+      "liquidity_by_source": {
+        "geckoterminal": 159.2901,
+        "jupiter": 212.14546188548474
+      },
+      "liquidity_multiple_x_buy_size": 10.607,
+      "buy_size_usd": 20.0,
+      "volume_m5": 46.1404553506,
+      "volume_h1": 46.1404553506,
+      "volume_h24": 46.1404553506,
+      "buys_m5": 8,
+      "sells_m5": 12,
+      "price_change_m5": -88.415,
+      "price_change_h1": -88.415,
+      "price_change_h24": -88.415,
+      "authorities_ok": true,
+      "authorities_endpoint": "api.mainnet-beta.solana.com",
+      "mint_authority": null,
+      "freeze_authority": null,
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "token2022_risks": [],
+      "supply_ui": 2000000000.0,
+      "supply_source": "api.mainnet-beta.solana.com",
+      "holders_checked": true,
+      "top10_pct_ex_lp": 48.9764,
+      "top10_pct_raw": 100.0,
+      "holder_source": "rugcheck_topHolders_fallback",
+      "holder_notes": "RPC getTokenLargestAccounts rate-limited; RugCheck indexed topHolders used and labeled",
+      "holders_sample": [
+        {
+          "address": "DL8F8rLsgrTCyj6QXJQR7DHQ8qpLD2kNQZHx5mSHujX5",
+          "owner": "5hnE8zuuBT2QiAb73MqByWDb233wYibCjfA2p8uWYbbS",
+          "uiAmount": 1020472726.087659,
+          "pct_of_supply": 51.0236,
+          "excluded": true,
+          "exclusion_reason": "owner_is_pool_or_known_protocol"
+        },
+        {
+          "address": "5RNzTH33e8vfdqzdy476LPDH86T9VZRmkpUyphduQtUQ",
+          "owner": "BwWK17cbHxwWBKZkUYvzxLcNQ1YVyaFezduWbtm2de6s",
+          "uiAmount": 979527273.912341,
+          "pct_of_supply": 48.9764,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "82QJ7ycS1wyDTg6oZdDZzb1gGp2j1utePg4CcXG1nrfd",
+          "owner": "2XLiBehMifx8ZUdcPeteFmdgVFvLyqdTJqum7kmYqfHR",
+          "uiAmount": 0.0,
+          "pct_of_supply": 0.0,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "9RafxzNS2yvwXKQaen1hNxfLXUxs1JKfxqTm8aEokzrL",
+          "owner": "B6aabWMgTDAqCsLwA9uuwL1WjA2HoeaCzrewkxQnHXKx",
+          "uiAmount": 0.0,
+          "pct_of_supply": 0.0,
+          "excluded": false,
+          "exclusion_reason": null
+        }
+      ],
+      "signal_score": 42.5,
+      "signal_breakdown": {
+        "volume_surge_pts": 35.0,
+        "buy_sell_pressure_pts": 7.5,
+        "price_momentum_pts": 0.0,
+        "volume_detail": {
+          "volume_m5": 46.14,
+          "volume_h1": 46.14,
+          "surge_ratio_5m_runrate_vs_1h": 12.0
+        },
+        "buy_sell_detail": {
+          "basis": "m5",
+          "buys": 8,
+          "sells": 12,
+          "buy_ratio": 0.4
+        },
+        "momentum_detail": {
+          "m5_pct": -88.42,
+          "h1_pct": -88.42,
+          "h24_pct": -88.42,
+          "m5_pts": 0.0,
+          "h1_pts": 0.0,
+          "h24_pts": 0.0
+        }
+      },
+      "checks": [
+        {
+          "gate": "RISK_LIQUIDITY",
+          "passed": true,
+          "reason": "RISK: liquidity $212.15 = 10.61x buy size $20.00 (>= 10x)",
+          "numbers": {
+            "liquidity_usd": 212.15,
+            "buy_size_usd": 20.0,
+            "threshold_usd": 200.0,
+            "liquidity_multiple": 10.61
+          }
+        },
+        {
+          "gate": "RUG_AUTHORITY",
+          "passed": true,
+          "reason": "RUG: mint_authority=null, freeze_authority=null, no dangerous Token-2022 extensions",
+          "numbers": {
+            "mint_authority": null,
+            "freeze_authority": null,
+            "token2022_risks": []
+          }
+        },
+        {
+          "gate": "WHALE_TOP10",
+          "passed": false,
+          "reason": "WHALE: top-10 holders ex-LP 48.98% > 22% (raw incl. LP/pool 100.00%) [source: rugcheck_topHolders_fallback]",
+          "numbers": {
+            "top10_pct_ex_lp": 48.98,
+            "top10_pct_raw": 100.0,
+            "holder_source": "rugcheck_topHolders_fallback",
+            "max_top10_pct": 22.0
+          }
+        }
+      ],
+      "gates_passed": false,
+      "verdict": "VETOED",
+      "verdict_reasons": [
+        "WHALE: top-10 holders ex-LP 48.98% > 22% (raw incl. LP/pool 100.00%) [source: rugcheck_topHolders_fallback]"
+      ],
+      "veto_reasons": [
+        "WHALE: top-10 holders ex-LP 48.98% > 22% (raw incl. LP/pool 100.00%) [source: rugcheck_topHolders_fallback]"
+      ],
+      "entry": null
+    },
+    {
+      "mint": "GXvY2J1YyUT8zuRWm8wmoocnGMRYpMH3KaFso5jupump",
+      "symbol": "deepfried",
+      "name": "deepfried / SOL",
+      "sources": [
+        "geckoterminal",
+        "jupiter"
+      ],
+      "created_at": "2026-12-26T22:58:17Z",
+      "pool_addresses": [
+        "3waQnGb4RvWo8Sg28xhKKrrjgmUg9R4kZGm3yssYWy23",
+        "GXvY2J1YyUT8zuRWm8wmoocnGMRYpMH3KaFso5jupump"
+      ],
+      "price_usd": 5.605710616761458e-07,
+      "liquidity_usd": 348.1189,
+      "liquidity_by_source": {
+        "geckoterminal": 348.1189,
+        "jupiter": 286.41576415666196
+      },
+      "liquidity_multiple_x_buy_size": 17.406,
+      "buy_size_usd": 20.0,
+      "volume_m5": 342.3968193867,
+      "volume_h1": 342.3968193867,
+      "volume_h24": 342.3968193867,
+      "buys_m5": 32,
+      "sells_m5": 24,
+      "price_change_m5": -84.318,
+      "price_change_h1": -84.318,
+      "price_change_h24": -84.318,
+      "authorities_ok": true,
+      "authorities_endpoint": "api.mainnet-beta.solana.com",
+      "mint_authority": null,
+      "freeze_authority": null,
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "token2022_risks": [],
+      "supply_ui": 2000000000.0,
+      "supply_source": "api.mainnet-beta.solana.com",
+      "holders_checked": true,
+      "top10_pct_ex_lp": 79.8763,
+      "top10_pct_raw": 100.0,
+      "holder_source": "rugcheck_topHolders_fallback",
+      "holder_notes": "RPC getTokenLargestAccounts rate-limited; RugCheck indexed topHolders used and labeled",
+      "holders_sample": [
+        {
+          "address": "EnvhTJ9heUkGeq5u6qEgZFmjPpaGWsUeppVWcF1Y7H9F",
+          "owner": "BwWK17cbHxwWBKZkUYvzxLcNQ1YVyaFezduWbtm2de6s",
+          "uiAmount": 1020931079.732923,
+          "pct_of_supply": 51.0466,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "9sqvFQYE5gS58d7BNnraet9CqE4W9fLwoYrvpf1gtRDX",
+          "owner": "3waQnGb4RvWo8Sg28xhKKrrjgmUg9R4kZGm3yssYWy23",
+          "uiAmount": 402473354.286359,
+          "pct_of_supply": 20.1237,
+          "excluded": true,
+          "exclusion_reason": "owner_is_pool_or_known_protocol"
+        },
+        {
+          "address": "5MccjAwShyrCihEQm2D3T2Wkg8BkHSWETYh2egm9w5R8",
+          "owner": "5r62YQhVVEvSQh2SPVNYT5wTqSzBEG5pL6BYYCzBczTQ",
+          "uiAmount": 402182969.493509,
+          "pct_of_supply": 20.1091,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "EZEcRPTU93zr4dhs6PxAmYkDMQrH8dhnKfRC7GxDocno",
+          "owner": "8iw78jRhhMpTMwFn3wDdVMQL7aypSi6z3eDBkhe3vqsc",
+          "uiAmount": 85666055.994862,
+          "pct_of_supply": 4.2833,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "HZDvMx6PvdFr2UG5JNrsZHEjBPdmMpmKpCi9NUZDmk7z",
+          "owner": "EHt5zA2uBbT7dm4CvMEy3LBtvEpnHZMbgit4epwoPp8j",
+          "uiAmount": 49132432.518125,
+          "pct_of_supply": 2.4566,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "4B3c5kjWP62V8ABMzfJEyov7vpDzUT5Vp5bc4TZNkYXi",
+          "owner": "5gZD2ASimBXxSH1jYKKxYSSeoxRQCh8ELs9WJCDKXhFk",
+          "uiAmount": 16158130.401122,
+          "pct_of_supply": 0.8079,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "HSQaLktz4pWWk8RRzXzqKnwgZNMmebiHkhyEehM1pJK1",
+          "owner": "AXWp8VW48BELkAwcYyPrePa33phToQ7toKMbhGi8iKeP",
+          "uiAmount": 12836128.140404,
+          "pct_of_supply": 0.6418,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "F4mjenwihWMKhFtidcKTV3yekZoL1A2M9XqaKnwG9Jcu",
+          "owner": "FJ5wTV6Y7hegXnLG8ByB3pi9rmDxXvkvBKu92DfFH5Jw",
+          "uiAmount": 8271405.294819,
+          "pct_of_supply": 0.4136,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "GTWoWeX9HNyrG9mPMwg3RUk3A87iuBMgeQDUP2JiZ5i1",
+          "owner": "CfDGsMaUam7LRRrDrvBmjm9GMZEfPXJN6SKPpCEha89k",
+          "uiAmount": 2348444.137877,
+          "pct_of_supply": 0.1174,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "2p3PRYGDX8hZ5oPLaHq9epv3eJjc6knqLzUTubq6NEnM",
+          "owner": "HKR5sy9J5KoMy43szAHXFuHV1w1BSVwmtTbAbXRtDAZj",
+          "uiAmount": 0.0,
+          "pct_of_supply": 0.0,
+          "excluded": false,
+          "exclusion_reason": null
+        }
+      ],
+      "signal_score": 55.36,
+      "signal_breakdown": {
+        "volume_surge_pts": 35.0,
+        "buy_sell_pressure_pts": 20.36,
+        "price_momentum_pts": 0.0,
+        "volume_detail": {
+          "volume_m5": 342.4,
+          "volume_h1": 342.4,
+          "surge_ratio_5m_runrate_vs_1h": 12.0
+        },
+        "buy_sell_detail": {
+          "basis": "m5",
+          "buys": 32,
+          "sells": 24,
+          "buy_ratio": 0.571
+        },
+        "momentum_detail": {
+          "m5_pct": -84.32,
+          "h1_pct": -84.32,
+          "h24_pct": -84.32,
+          "m5_pts": 0.0,
+          "h1_pts": 0.0,
+          "h24_pts": 0.0
+        }
+      },
+      "checks": [
+        {
+          "gate": "RISK_LIQUIDITY",
+          "passed": true,
+          "reason": "RISK: liquidity $348.12 = 17.41x buy size $20.00 (>= 10x)",
+          "numbers": {
+            "liquidity_usd": 348.12,
+            "buy_size_usd": 20.0,
+            "threshold_usd": 200.0,
+            "liquidity_multiple": 17.41
+          }
+        },
+        {
+          "gate": "RUG_AUTHORITY",
+          "passed": true,
+          "reason": "RUG: mint_authority=null, freeze_authority=null, no dangerous Token-2022 extensions",
+          "numbers": {
+            "mint_authority": null,
+            "freeze_authority": null,
+            "token2022_risks": []
+          }
+        },
+        {
+          "gate": "WHALE_TOP10",
+          "passed": false,
+          "reason": "WHALE: top-10 holders ex-LP 79.88% > 22% (raw incl. LP/pool 100.00%) [source: rugcheck_topHolders_fallback]",
+          "numbers": {
+            "top10_pct_ex_lp": 79.88,
+            "top10_pct_raw": 100.0,
+            "holder_source": "rugcheck_topHolders_fallback",
+            "max_top10_pct": 22.0
+          }
+        }
+      ],
+      "gates_passed": false,
+      "verdict": "VETOED",
+      "verdict_reasons": [
+        "WHALE: top-10 holders ex-LP 79.88% > 22% (raw incl. LP/pool 100.00%) [source: rugcheck_topHolders_fallback]"
+      ],
+      "veto_reasons": [
+        "WHALE: top-10 holders ex-LP 79.88% > 22% (raw incl. LP/pool 100.00%) [source: rugcheck_topHolders_fallback]"
+      ],
+      "entry": null
+    },
+    {
+      "mint": "F2ymQPR1uo7YZo6S4wW9ao2osY6k5DzPSfxDEw1Spump",
+      "symbol": "wind",
+      "name": "wind / SOL",
+      "sources": [
+        "geckoterminal"
+      ],
+      "created_at": "2026-12-26T22:58:04Z",
+      "pool_addresses": [
+        "92eAAifaVy5L9JdZJTeQ9Szt1SN7NDfCqJRFm59VcRNZ"
+      ],
+      "price_usd": 6.638957473405509e-07,
+      "liquidity_usd": 464.4766,
+      "liquidity_by_source": {
+        "geckoterminal": 464.4766
+      },
+      "liquidity_multiple_x_buy_size": 23.224,
+      "buy_size_usd": 20.0,
+      "volume_m5": 52.9571290168,
+      "volume_h1": 52.9571290168,
+      "volume_h24": 52.9571290168,
+      "buys_m5": 13,
+      "sells_m5": 17,
+      "price_change_m5": -65.42,
+      "price_change_h1": -65.42,
+      "price_change_h24": -65.42,
+      "authorities_ok": true,
+      "authorities_endpoint": "api.mainnet-beta.solana.com",
+      "mint_authority": null,
+      "freeze_authority": null,
+      "token_program": "spl-token-2022",
+      "token2022_risks": [],
+      "supply_ui": 2000000000.0,
+      "supply_source": "api.mainnet-beta.solana.com",
+      "holders_checked": true,
+      "top10_pct_ex_lp": 49.7526,
+      "top10_pct_raw": 100.0,
+      "holder_source": "rugcheck_topHolders_fallback",
+      "holder_notes": "RPC getTokenLargestAccounts rate-limited; RugCheck indexed topHolders used and labeled",
+      "holders_sample": [
+        {
+          "address": "4YwXEgUmG4nWX9FbuDGStZd8vZbeNSi8oe58Mv5MyGxi",
+          "owner": "92eAAifaVy5L9JdZJTeQ9Szt1SN7NDfCqJRFm59VcRNZ",
+          "uiAmount": 1004947004.193137,
+          "pct_of_supply": 50.2474,
+          "excluded": true,
+          "exclusion_reason": "owner_is_pool_or_known_protocol"
+        },
+        {
+          "address": "2GMkT7PnJodJfBdqfmR8Cj4yJYKRrXZbMv2NqAranynj",
+          "owner": "BwWK17cbHxwWBKZkUYvzxLcNQ1YVyaFezduWbtm2de6s",
+          "uiAmount": 995052995.806863,
+          "pct_of_supply": 49.7526,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "6E8E6ZmU7oaeTEoJEoVSa9mkWEFQDHJCrbisMpbiWMC1",
+          "owner": "HsJCQen7y8cgXcPgU7c5CEDGtspiWjzLEsfG7RkFenRo",
+          "uiAmount": 0.0,
+          "pct_of_supply": 0.0,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "7xteA89PDQb6mMzsczBHoaoznjnvrN4nNom8xfQbMdQX",
+          "owner": "Hk8mn3XJC2jVgpiujj8epHptva1Jf8woxjWp5LSQ8jX1",
+          "uiAmount": 0.0,
+          "pct_of_supply": 0.0,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "9WjDEGey1cVrmVyiVxgEcSZUxBijCGdCYzdJed5PCRmJ",
+          "owner": "7jWU2UBX7nKEFSXndbjR3NoSmgeqhL6Fh9fA1Vd7GaRe",
+          "uiAmount": 0.0,
+          "pct_of_supply": 0.0,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "ADYuvHCfp3cvxUGiCKnzEyH8fLas4GWmaui2fNfvPcdH",
+          "owner": "HrK5nwHrLhg2eW2o69wp4TjKvgnyMnZu7baJzJewyhiH",
+          "uiAmount": 0.0,
+          "pct_of_supply": 0.0,
+          "excluded": false,
+          "exclusion_reason": null
+        }
+      ],
+      "signal_score": 45.0,
+      "signal_breakdown": {
+        "volume_surge_pts": 35.0,
+        "buy_sell_pressure_pts": 10.0,
+        "price_momentum_pts": 0.0,
+        "volume_detail": {
+          "volume_m5": 52.96,
+          "volume_h1": 52.96,
+          "surge_ratio_5m_runrate_vs_1h": 12.0
+        },
+        "buy_sell_detail": {
+          "basis": "m5",
+          "buys": 13,
+          "sells": 17,
+          "buy_ratio": 0.433
+        },
+        "momentum_detail": {
+          "m5_pct": -65.42,
+          "h1_pct": -65.42,
+          "h24_pct": -65.42,
+          "m5_pts": 0.0,
+          "h1_pts": 0.0,
+          "h24_pts": 0.0
+        }
+      },
+      "checks": [
+        {
+          "gate": "RISK_LIQUIDITY",
+          "passed": true,
+          "reason": "RISK: liquidity $464.48 = 23.22x buy size $20.00 (>= 10x)",
+          "numbers": {
+            "liquidity_usd": 464.48,
+            "buy_size_usd": 20.0,
+            "threshold_usd": 200.0,
+            "liquidity_multiple": 23.22
+          }
+        },
+        {
+          "gate": "RUG_AUTHORITY",
+          "passed": true,
+          "reason": "RUG: mint_authority=null, freeze_authority=null, no dangerous Token-2022 extensions",
+          "numbers": {
+            "mint_authority": null,
+            "freeze_authority": null,
+            "token2022_risks": []
+          }
+        },
+        {
+          "gate": "WHALE_TOP10",
+          "passed": false,
+          "reason": "WHALE: top-10 holders ex-LP 49.75% > 22% (raw incl. LP/pool 100.00%) [source: rugcheck_topHolders_fallback]",
+          "numbers": {
+            "top10_pct_ex_lp": 49.75,
+            "top10_pct_raw": 100.0,
+            "holder_source": "rugcheck_topHolders_fallback",
+            "max_top10_pct": 22.0
+          }
+        }
+      ],
+      "gates_passed": false,
+      "verdict": "VETOED",
+      "verdict_reasons": [
+        "WHALE: top-10 holders ex-LP 49.75% > 22% (raw incl. LP/pool 100.00%) [source: rugcheck_topHolders_fallback]"
+      ],
+      "veto_reasons": [
+        "WHALE: top-10 holders ex-LP 49.75% > 22% (raw incl. LP/pool 100.00%) [source: rugcheck_topHolders_fallback]"
+      ],
+      "entry": null
+    },
+    {
+      "mint": "77RyGTvbRMKnraW69x4bk8cfkEuwJKccznYvxJxRpump",
+      "symbol": "$SLJK",
+      "name": "$SLJK / SOL",
+      "sources": [
+        "geckoterminal"
+      ],
+      "created_at": "2026-12-26T22:57:44Z",
+      "pool_addresses": [
+        "AhH7koV2sZxZW31ihEPx9asoLnFiBirbrhG9LBvDnvik"
+      ],
+      "price_usd": 1.3326314136070046e-06,
+      "liquidity_usd": 1058.8223,
+      "liquidity_by_source": {
+        "geckoterminal": 1058.8223
+      },
+      "liquidity_multiple_x_buy_size": 52.941,
+      "buy_size_usd": 20.0,
+      "volume_m5": 21.0007309405,
+      "volume_h1": 21.0007309405,
+      "volume_h24": 21.0007309405,
+      "buys_m5": 5,
+      "sells_m5": 5,
+      "price_change_m5": -20.968,
+      "price_change_h1": -20.968,
+      "price_change_h24": -20.968,
+      "authorities_ok": true,
+      "authorities_endpoint": "api.mainnet-beta.solana.com",
+      "mint_authority": null,
+      "freeze_authority": null,
+      "token_program": "spl-token-2022",
+      "token2022_risks": [],
+      "supply_ui": 2000000000.0,
+      "supply_source": "api.mainnet-beta.solana.com",
+      "holders_checked": true,
+      "top10_pct_ex_lp": 49.9369,
+      "top10_pct_raw": 100.0,
+      "holder_source": "rugcheck_topHolders_fallback",
+      "holder_notes": "RPC getTokenLargestAccounts rate-limited; RugCheck indexed topHolders used and labeled",
+      "holders_sample": [
+        {
+          "address": "B1mHp1fDYBkaYXWKMtC9ptrgy5krF9b3Kq5TeARsiGrz",
+          "owner": "AhH7koV2sZxZW31ihEPx9asoLnFiBirbrhG9LBvDnvik",
+          "uiAmount": 1001262263.157544,
+          "pct_of_supply": 50.0631,
+          "excluded": true,
+          "exclusion_reason": "owner_is_pool_or_known_protocol"
+        },
+        {
+          "address": "4aZJpoMV7rbZgq7zGJZpZXMe82vJpEq8uzXPhGBWTS79",
+          "owner": "BwWK17cbHxwWBKZkUYvzxLcNQ1YVyaFezduWbtm2de6s",
+          "uiAmount": 998737736.842456,
+          "pct_of_supply": 49.9369,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "8iPUTjW2ARCfp3KueLHGz8dH8WMZWgfKR1y7AyYS51p3",
+          "owner": "F3vLLRwfButPYrDX2ZXnVBbzptybobcaYztvN195tZxf",
+          "uiAmount": 0.0,
+          "pct_of_supply": 0.0,
+          "excluded": false,
+          "exclusion_reason": null
+        }
+      ],
+      "signal_score": 50.0,
+      "signal_breakdown": {
+        "volume_surge_pts": 35.0,
+        "buy_sell_pressure_pts": 15.0,
+        "price_momentum_pts": 0.0,
+        "volume_detail": {
+          "volume_m5": 21.0,
+          "volume_h1": 21.0,
+          "surge_ratio_5m_runrate_vs_1h": 12.0
+        },
+        "buy_sell_detail": {
+          "basis": "m5",
+          "buys": 5,
+          "sells": 5,
+          "buy_ratio": 0.5
+        },
+        "momentum_detail": {
+          "m5_pct": -20.97,
+          "h1_pct": -20.97,
+          "h24_pct": -20.97,
+          "m5_pts": 0.0,
+          "h1_pts": 0.0,
+          "h24_pts": 0.0
+        }
+      },
+      "checks": [
+        {
+          "gate": "RISK_LIQUIDITY",
+          "passed": true,
+          "reason": "RISK: liquidity $1,058.82 = 52.94x buy size $20.00 (>= 10x)",
+          "numbers": {
+            "liquidity_usd": 1058.82,
+            "buy_size_usd": 20.0,
+            "threshold_usd": 200.0,
+            "liquidity_multiple": 52.94
+          }
+        },
+        {
+          "gate": "RUG_AUTHORITY",
+          "passed": true,
+          "reason": "RUG: mint_authority=null, freeze_authority=null, no dangerous Token-2022 extensions",
+          "numbers": {
+            "mint_authority": null,
+            "freeze_authority": null,
+            "token2022_risks": []
+          }
+        },
+        {
+          "gate": "WHALE_TOP10",
+          "passed": false,
+          "reason": "WHALE: top-10 holders ex-LP 49.94% > 22% (raw incl. LP/pool 100.00%) [source: rugcheck_topHolders_fallback]",
+          "numbers": {
+            "top10_pct_ex_lp": 49.94,
+            "top10_pct_raw": 100.0,
+            "holder_source": "rugcheck_topHolders_fallback",
+            "max_top10_pct": 22.0
+          }
+        }
+      ],
+      "gates_passed": false,
+      "verdict": "VETOED",
+      "verdict_reasons": [
+        "WHALE: top-10 holders ex-LP 49.94% > 22% (raw incl. LP/pool 100.00%) [source: rugcheck_topHolders_fallback]"
+      ],
+      "veto_reasons": [
+        "WHALE: top-10 holders ex-LP 49.94% > 22% (raw incl. LP/pool 100.00%) [source: rugcheck_topHolders_fallback]"
+      ],
+      "entry": null
+    },
+    {
+      "mint": "8SjyZ1gdjvUno65FViVmpNkUYdBp9dTUy8sdMeYC4r7v",
+      "symbol": "Wlplzrd",
+      "name": "Wlplzrd / SOL",
+      "sources": [
+        "geckoterminal",
+        "jupiter"
+      ],
+      "created_at": "2026-12-26T22:58:23Z",
+      "pool_addresses": [
+        "8SjyZ1gdjvUno65FViVmpNkUYdBp9dTUy8sdMeYC4r7v",
+        "DFt6c8vVQrornqjJdWVBNrp6gUbQ9mzQ1z46Y2TD7jLR"
+      ],
+      "price_usd": 9.508940234565212e-07,
+      "liquidity_usd": 1068.6881635731718,
+      "liquidity_by_source": {
+        "geckoterminal": 752.0796,
+        "jupiter": 1068.6881635731718
+      },
+      "liquidity_multiple_x_buy_size": 53.434,
+      "buy_size_usd": 20.0,
+      "volume_m5": 49.2729642077,
+      "volume_h1": 49.2729642077,
+      "volume_h24": 49.2729642077,
+      "buys_m5": 24,
+      "sells_m5": 17,
+      "price_change_m5": -43.422,
+      "price_change_h1": -43.422,
+      "price_change_h24": -43.422,
+      "authorities_ok": true,
+      "authorities_endpoint": "api.mainnet-beta.solana.com",
+      "mint_authority": null,
+      "freeze_authority": null,
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "token2022_risks": [],
+      "supply_ui": 2000000000.0,
+      "supply_source": "api.mainnet-beta.solana.com",
+      "holders_checked": true,
+      "top10_pct_ex_lp": 49.2417,
+      "top10_pct_raw": 100.0,
+      "holder_source": "rugcheck_topHolders_fallback",
+      "holder_notes": "RPC getTokenLargestAccounts rate-limited; RugCheck indexed topHolders used and labeled",
+      "holders_sample": [
+        {
+          "address": "3CX4HEKVVm3oPeRsWJk68j1bCxh8R9aWpM2YthyNiNsT",
+          "owner": "DFt6c8vVQrornqjJdWVBNrp6gUbQ9mzQ1z46Y2TD7jLR",
+          "uiAmount": 1015165097.795482,
+          "pct_of_supply": 50.7583,
+          "excluded": true,
+          "exclusion_reason": "owner_is_pool_or_known_protocol"
+        },
+        {
+          "address": "4EgwzKwG6kSo8wgza1tS1ATRJKZUCv9fajaL2JmVREP6",
+          "owner": "BwWK17cbHxwWBKZkUYvzxLcNQ1YVyaFezduWbtm2de6s",
+          "uiAmount": 984834902.204518,
+          "pct_of_supply": 49.2417,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "FEPBPS4msbYB1wDmaBVi1eNzRFD6mQ2RwCqW4JigFEM9",
+          "owner": "FLR65BRxBdNu5W8RdDduG3hYVJk7YmqSgCTHYkP4JUN3",
+          "uiAmount": 0.0,
+          "pct_of_supply": 0.0,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "8NrndGC5x4kQ2bacaXsc5JsgLLydWCaCpEZHfyT5VQ4z",
+          "owner": "2ntN2bdmHoxvLH7sthjJgJaipc1NFFiMgTouYFWDhbdc",
+          "uiAmount": 0.0,
+          "pct_of_supply": 0.0,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "FZUH8TsozFET9E8xxLjfQ3VUmGd2qeV4WaXTcAqm6bEn",
+          "owner": "5ZMCQ79UkZJRjSaiWSc6wFWRAsZPXxroWphBMEvdd7ki",
+          "uiAmount": 0.0,
+          "pct_of_supply": 0.0,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "GJEhhkZaVdtfsMgbtCmbLNpLRSuy6PKpEHJrRxKWSyJC",
+          "owner": "Cb2bymn3QJm4jijnhX4bESQw9eNCQ6Rjpw3dT5CJeLhJ",
+          "uiAmount": 0.0,
+          "pct_of_supply": 0.0,
+          "excluded": false,
+          "exclusion_reason": null
+        },
+        {
+          "address": "HB2miyQh9WdTFSUV3NpRd2h317R4ukmhYHEFtJbSSsqo",
+          "owner": "GvFBZ3CcgvCSYQ2qEVSCogsPGxD1LTfFoYAhRJi7KW54",
+          "uiAmount": 0.0,
+          "pct_of_supply": 0.0,
+          "excluded": false,
+          "exclusion_reason": null
+        }
+      ],
+      "signal_score": 56.4,
+      "signal_breakdown": {
+        "volume_surge_pts": 35.0,
+        "buy_sell_pressure_pts": 21.4,
+        "price_momentum_pts": 0.0,
+        "volume_detail": {
+          "volume_m5": 49.27,
+          "volume_h1": 49.27,
+          "surge_ratio_5m_runrate_vs_1h": 12.0
+        },
+        "buy_sell_detail": {
+          "basis": "m5",
+          "buys": 24,
+          "sells": 17,
+          "buy_ratio": 0.585
+        },
+        "momentum_detail": {
+          "m5_pct": -43.42,
+          "h1_pct": -43.42,
+          "h24_pct": -43.42,
+          "m5_pts": 0.0,
+          "h1_pts": 0.0,
+          "h24_pts": 0.0
+        }
+      },
+      "checks": [
+        {
+          "gate": "RISK_LIQUIDITY",
+          "passed": true,
+          "reason": "RISK: liquidity $1,068.69 = 53.43x buy size $20.00 (>= 10x)",
+          "numbers": {
+            "liquidity_usd": 1068.69,
+            "buy_size_usd": 20.0,
+            "threshold_usd": 200.0,
+            "liquidity_multiple": 53.43
+          }
+        },
+        {
+          "gate": "RUG_AUTHORITY",
+          "passed": true,
+          "reason": "RUG: mint_authority=null, freeze_authority=null, no dangerous Token-2022 extensions",
+          "numbers": {
+            "mint_authority": null,
+            "freeze_authority": null,
+            "token2022_risks": []
+          }
+        },
+        {
+          "gate": "WHALE_TOP10",
+          "passed": false,
+          "reason": "WHALE: top-10 holders ex-LP 49.24% > 22% (raw incl. LP/pool 100.00%) [source: rugcheck_topHolders_fallback]",
+          "numbers": {
+            "top10_pct_ex_lp": 49.24,
+            "top10_pct_raw": 100.0,
+            "holder_source": "rugcheck_topHolders_fallback",
+            "max_top10_pct": 22.0
+          }
+        }
+      ],
+      "gates_passed": false,
+      "verdict": "VETOED",
+      "verdict_reasons": [
+        "WHALE: top-10 holders ex-LP 49.24% > 22% (raw incl. LP/pool 100.00%) [source: rugcheck_topHolders_fallback]"
+      ],
+      "veto_reasons": [
+        "WHALE: top-10 holders ex-LP 49.24% > 22% (raw incl. LP/pool 100.00%) [source: rugcheck_topHolders_fallback]"
+      ],
+      "entry": null
+    }
+  ]
+}
